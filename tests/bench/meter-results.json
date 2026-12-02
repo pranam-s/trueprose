@@ -1,0 +1,574 @@
+{
+ "_meta": {
+  "meter": "skills/trueprose/scripts/shape_stats.py (release version)",
+  "date": "2026-12-02",
+  "note": "post-fix meter run; datasets are public research corpora (M4: mbzuai-nlp/M4; Beemo: toloka/beemo), fetched per docs/eval.md; raw per-file JSON kept out of the repo"
+ },
+ "m4_human": {
+  "files": 32,
+  "failures": 2,
+  "results": {
+   "m4-arxiv-human-01": {
+    "pass": true,
+    "cv": 0.44,
+    "range": 30,
+    "mid_band_frac": 0.43,
+    "frag_per_150w": 0.96,
+    "failures": []
+   },
+   "m4-arxiv-human-02": {
+    "pass": true,
+    "cv": 0.95,
+    "range": 94,
+    "mid_band_frac": 0.5,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-arxiv-human-03": {
+    "pass": true,
+    "cv": 0.29,
+    "range": 22,
+    "mid_band_frac": 0.29,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-arxiv-human-04": {
+    "pass": true,
+    "cv": 0.2,
+    "range": 21,
+    "mid_band_frac": 0.17,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-arxiv-human-05": {
+    "pass": true,
+    "cv": 0.63,
+    "range": 32,
+    "mid_band_frac": 0.25,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-arxiv-human-06": {
+    "pass": true,
+    "cv": 0.29,
+    "range": 23,
+    "mid_band_frac": 0.33,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-arxiv-human-07": {
+    "pass": true,
+    "cv": 0.3,
+    "range": 31,
+    "mid_band_frac": 0.17,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-arxiv-human-08": {
+    "pass": true,
+    "cv": 0.31,
+    "range": 22,
+    "mid_band_frac": 0.43,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-reddit-human-01": {
+    "pass": true,
+    "cv": 0.51,
+    "range": 28,
+    "mid_band_frac": 0.42,
+    "frag_per_150w": 1.53,
+    "failures": []
+   },
+   "m4-reddit-human-02": {
+    "pass": true,
+    "cv": 0.7,
+    "range": 62,
+    "mid_band_frac": 0.39,
+    "frag_per_150w": 0.95,
+    "failures": []
+   },
+   "m4-reddit-human-03": {
+    "pass": true,
+    "cv": 0.47,
+    "range": 33,
+    "mid_band_frac": 0.31,
+    "frag_per_150w": 0.9,
+    "failures": []
+   },
+   "m4-reddit-human-04": {
+    "pass": true,
+    "cv": 0.42,
+    "range": 39,
+    "mid_band_frac": 0.52,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-reddit-human-05": {
+    "pass": true,
+    "cv": 0.52,
+    "range": 37,
+    "mid_band_frac": 0.42,
+    "frag_per_150w": 0.94,
+    "failures": []
+   },
+   "m4-reddit-human-06": {
+    "pass": true,
+    "cv": 0.43,
+    "range": 30,
+    "mid_band_frac": 0.33,
+    "frag_per_150w": 0.39,
+    "failures": []
+   },
+   "m4-reddit-human-07": {
+    "pass": true,
+    "cv": 0.47,
+    "range": 34,
+    "mid_band_frac": 0.29,
+    "frag_per_150w": 0.88,
+    "failures": []
+   },
+   "m4-reddit-human-08": {
+    "pass": true,
+    "cv": 0.32,
+    "range": 20,
+    "mid_band_frac": 0.4,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-reddit-human-09": {
+    "pass": false,
+    "cv": 0.28,
+    "range": 18,
+    "mid_band_frac": 0.86,
+    "frag_per_150w": 0.75,
+    "failures": [
+     "shape floor: 12/14 sentences in 10-20 band (>= 70%) with CV 0.28"
+    ]
+   },
+   "m4-reddit-human-10": {
+    "pass": true,
+    "cv": 0.4,
+    "range": 18,
+    "mid_band_frac": 0.56,
+    "frag_per_150w": 0.68,
+    "failures": []
+   },
+   "m4-reddit-human-11": {
+    "pass": true,
+    "cv": 0.48,
+    "range": 34,
+    "mid_band_frac": 0.35,
+    "frag_per_150w": 0.38,
+    "failures": []
+   },
+   "m4-reddit-human-12": {
+    "pass": true,
+    "cv": 0.62,
+    "range": 51,
+    "mid_band_frac": 0.17,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-wikipedia-human-01": {
+    "pass": true,
+    "cv": 0.29,
+    "range": 22,
+    "mid_band_frac": 0.43,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-wikipedia-human-02": {
+    "pass": true,
+    "cv": 0.78,
+    "range": 39,
+    "mid_band_frac": 0.18,
+    "frag_per_150w": 3.63,
+    "failures": []
+   },
+   "m4-wikipedia-human-03": {
+    "pass": true,
+    "cv": 1.14,
+    "range": 173,
+    "mid_band_frac": 0.44,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-wikipedia-human-04": {
+    "pass": true,
+    "cv": 0.52,
+    "range": 41,
+    "mid_band_frac": 0.42,
+    "frag_per_150w": 0.76,
+    "failures": []
+   },
+   "m4-wikipedia-human-05": {
+    "pass": true,
+    "cv": 0.37,
+    "range": 22,
+    "mid_band_frac": 0.3,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-wikipedia-human-06": {
+    "pass": true,
+    "cv": 0.42,
+    "range": 35,
+    "mid_band_frac": 0.32,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-wikipedia-human-07": {
+    "pass": true,
+    "cv": 0.58,
+    "range": 45,
+    "mid_band_frac": 0.3,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-wikipedia-human-08": {
+    "pass": true,
+    "cv": 0.34,
+    "range": 19,
+    "mid_band_frac": 0.38,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-wikipedia-human-09": {
+    "pass": true,
+    "cv": null,
+    "range": null,
+    "mid_band_frac": null,
+    "frag_per_150w": null,
+    "failures": []
+   },
+   "m4-wikipedia-human-10": {
+    "pass": false,
+    "cv": 0.8,
+    "range": 65,
+    "mid_band_frac": 0.32,
+    "frag_per_150w": 0.82,
+    "failures": [
+     "dash: 2 found, budget is 1 (1 per 300 words)"
+    ]
+   },
+   "m4-wikipedia-human-11": {
+    "pass": true,
+    "cv": 0.46,
+    "range": 34,
+    "mid_band_frac": 0.65,
+    "frag_per_150w": 0.62,
+    "failures": []
+   },
+   "m4-wikipedia-human-12": {
+    "pass": true,
+    "cv": 0.4,
+    "range": 23,
+    "mid_band_frac": 0.59,
+    "frag_per_150w": 0.0,
+    "failures": []
+   }
+  }
+ },
+ "m4_ai": {
+  "files": 20,
+  "failures": 2,
+  "results": {
+   "m4-arxiv-chatgpt-01": {
+    "pass": true,
+    "cv": 0.31,
+    "range": 17,
+    "mid_band_frac": 0.36,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-arxiv-chatgpt-02": {
+    "pass": true,
+    "cv": 0.19,
+    "range": 19,
+    "mid_band_frac": 0.14,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-arxiv-chatgpt-03": {
+    "pass": true,
+    "cv": 0.15,
+    "range": 15,
+    "mid_band_frac": 0.11,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-arxiv-chatgpt-04": {
+    "pass": true,
+    "cv": 0.28,
+    "range": 25,
+    "mid_band_frac": 0.12,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-arxiv-chatgpt-05": {
+    "pass": true,
+    "cv": 0.22,
+    "range": 20,
+    "mid_band_frac": 0.0,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-arxiv-chatgpt-06": {
+    "pass": true,
+    "cv": 0.27,
+    "range": 19,
+    "mid_band_frac": 0.33,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-reddit-chatgpt-01": {
+    "pass": true,
+    "cv": 0.25,
+    "range": 15,
+    "mid_band_frac": 0.58,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-reddit-chatgpt-02": {
+    "pass": true,
+    "cv": 0.49,
+    "range": 23,
+    "mid_band_frac": 0.46,
+    "frag_per_150w": 0.72,
+    "failures": []
+   },
+   "m4-reddit-chatgpt-03": {
+    "pass": true,
+    "cv": 0.22,
+    "range": 15,
+    "mid_band_frac": 0.42,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-reddit-chatgpt-04": {
+    "pass": true,
+    "cv": 0.39,
+    "range": 28,
+    "mid_band_frac": 0.5,
+    "frag_per_150w": 0.52,
+    "failures": []
+   },
+   "m4-reddit-chatgpt-05": {
+    "pass": true,
+    "cv": 0.26,
+    "range": 22,
+    "mid_band_frac": 0.17,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-reddit-chatgpt-06": {
+    "pass": true,
+    "cv": 0.21,
+    "range": 18,
+    "mid_band_frac": 0.25,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-reddit-chatgpt-07": {
+    "pass": true,
+    "cv": 0.25,
+    "range": 21,
+    "mid_band_frac": 0.33,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-wikipedia-chatgpt-01": {
+    "pass": false,
+    "cv": 0.18,
+    "range": 12,
+    "mid_band_frac": 0.57,
+    "frag_per_150w": 0.0,
+    "failures": [
+     "shape floor: longest-shortest = 12 with CV 0.18 (< 15 and < 0.35); the text never varies its sentence length"
+    ]
+   },
+   "m4-wikipedia-chatgpt-02": {
+    "pass": true,
+    "cv": 0.29,
+    "range": 21,
+    "mid_band_frac": 0.36,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-wikipedia-chatgpt-03": {
+    "pass": true,
+    "cv": 0.29,
+    "range": 21,
+    "mid_band_frac": 0.5,
+    "frag_per_150w": 0.45,
+    "failures": []
+   },
+   "m4-wikipedia-chatgpt-04": {
+    "pass": true,
+    "cv": 0.27,
+    "range": 22,
+    "mid_band_frac": 0.36,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-wikipedia-chatgpt-05": {
+    "pass": false,
+    "cv": 0.17,
+    "range": 14,
+    "mid_band_frac": 0.31,
+    "frag_per_150w": 0.0,
+    "failures": [
+     "shape floor: longest-shortest = 14 with CV 0.17 (< 15 and < 0.35); the text never varies its sentence length"
+    ]
+   },
+   "m4-wikipedia-chatgpt-06": {
+    "pass": true,
+    "cv": 0.89,
+    "range": 92,
+    "mid_band_frac": 0.58,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "m4-wikipedia-chatgpt-07": {
+    "pass": true,
+    "cv": 0.32,
+    "range": 24,
+    "mid_band_frac": 0.36,
+    "frag_per_150w": 0.0,
+    "failures": []
+   }
+  }
+ },
+ "beemo_human": {
+  "files": 15,
+  "failures": 2,
+  "results": {
+   "beemo-human-01-generation": {
+    "pass": true,
+    "cv": 0.51,
+    "range": 19,
+    "mid_band_frac": 0.59,
+    "frag_per_150w": 3.64,
+    "failures": []
+   },
+   "beemo-human-02-generation": {
+    "pass": true,
+    "cv": 0.46,
+    "range": 25,
+    "mid_band_frac": 0.52,
+    "frag_per_150w": 0.78,
+    "failures": []
+   },
+   "beemo-human-03-generation": {
+    "pass": true,
+    "cv": 0.44,
+    "range": 34,
+    "mid_band_frac": 0.47,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "beemo-human-04-generation": {
+    "pass": true,
+    "cv": 0.55,
+    "range": 43,
+    "mid_band_frac": 0.23,
+    "frag_per_150w": 0.9,
+    "failures": []
+   },
+   "beemo-human-05-open-qa": {
+    "pass": true,
+    "cv": 0.43,
+    "range": 25,
+    "mid_band_frac": 0.62,
+    "frag_per_150w": 1.0,
+    "failures": []
+   },
+   "beemo-human-06-open-qa": {
+    "pass": false,
+    "cv": 0.29,
+    "range": 12,
+    "mid_band_frac": 0.71,
+    "frag_per_150w": 0.0,
+    "failures": [
+     "shape floor: longest-shortest = 12 with CV 0.29 (< 15 and < 0.35); the text never varies its sentence length",
+     "shape floor: 5/7 sentences in 10-20 band (>= 70%) with CV 0.29"
+    ]
+   },
+   "beemo-human-07-open-qa": {
+    "pass": true,
+    "cv": 0.49,
+    "range": 26,
+    "mid_band_frac": 0.38,
+    "frag_per_150w": 2.0,
+    "failures": []
+   },
+   "beemo-human-08-rewrite": {
+    "pass": true,
+    "cv": 0.32,
+    "range": 16,
+    "mid_band_frac": 0.6,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "beemo-human-09-rewrite": {
+    "pass": true,
+    "cv": 0.49,
+    "range": 22,
+    "mid_band_frac": 0.57,
+    "frag_per_150w": 3.28,
+    "failures": []
+   },
+   "beemo-human-10-rewrite": {
+    "pass": true,
+    "cv": 0.54,
+    "range": 28,
+    "mid_band_frac": 0.43,
+    "frag_per_150w": 2.0,
+    "failures": []
+   },
+   "beemo-human-11-rewrite": {
+    "pass": true,
+    "cv": 0.49,
+    "range": 28,
+    "mid_band_frac": 0.6,
+    "frag_per_150w": 0.52,
+    "failures": []
+   },
+   "beemo-human-12-summarize": {
+    "pass": true,
+    "cv": 0.34,
+    "range": 23,
+    "mid_band_frac": 0.17,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "beemo-human-13-summarize": {
+    "pass": true,
+    "cv": 0.3,
+    "range": 20,
+    "mid_band_frac": 0.0,
+    "frag_per_150w": 0.0,
+    "failures": []
+   },
+   "beemo-human-14-summarize": {
+    "pass": false,
+    "cv": 0.31,
+    "range": 16,
+    "mid_band_frac": 0.71,
+    "frag_per_150w": 0.0,
+    "failures": [
+     "shape floor: 5/7 sentences in 10-20 band (>= 70%) with CV 0.31"
+    ]
+   },
+   "MANIFEST": {
+    "pass": true,
+    "cv": null,
+    "range": null,
+    "mid_band_frac": null,
+    "frag_per_150w": null,
+    "failures": []
+   }
+  }
+ }
+}

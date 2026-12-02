@@ -1,0 +1,25 @@
+name: meter
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  meter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Release outputs must stay mechanically clean. Stdlib only: no setup
+      # step, no dependencies. SKILL.md is deliberately not graded here; it
+      # quotes banned phrases as scan-list examples (the documented waiver).
+      - name: shape_stats on release rewrites (c4)
+        run: |
+          status=0
+          for f in tests/rewrites/c4/*.md; do
+            echo "::group::$f"
+            python3 skills/trueprose/scripts/shape_stats.py "$f" || status=1
+            echo "::endgroup::"
+          done
+          exit "$status"
