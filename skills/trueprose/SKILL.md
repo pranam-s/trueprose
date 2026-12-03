@@ -436,7 +436,6 @@ Open a reference only when its condition comes up:
 | You need shape counts, the gate's numbers, or the QA score | `scripts/shape_stats.py` |
 | You need a mechanized source-vs-rewrite claim check (optional `--academic` for hedge/citation audit) | `scripts/facts_diff.py` |
 | You need deterministic character cleanup (curly quotes, invisible characters, tracking links) | `scripts/scrub.py` |
-- `scripts/scrub.py` — character scrub (dry run by default; `--write` applies)
 
 ## Honest limits
 
