@@ -91,8 +91,8 @@ candidates, 6 genres; protocol and artifacts in `docs/eval.md`):
 | Condition | Blind 1st places (6 drafts, 3 judges each; 18 ballots) | Meter pass (shipped outputs) | Claim fidelity |
 |---|---|---|---|
 | **trueprose (release build)** | **9 / 18** | 6 / 6 | **6/6 clean** (final build audited clean; the audit of an earlier build drove the release fixes) |
-| popular humanizer skill | 5 / 18 | 2 / 6 | 4/6 (invented mechanisms, hedge flips) |
-| no-skill baseline | 4 / 18 | 3 / 6 | 5/6 clean |
+| popular humanizer skill | 5 / 18 | 2 / 6 | 5/6 (one invented mechanism) |
+| no-skill baseline | 4 / 18 | 3 / 6 | 4/6 (two hedge strengthenings) |
 
 Six drafts, three judges; ballots ship in `tests/eval/judges/`. Wave-2 (earlier build, shipped ballots):
 trueprose 14/18 firsts, seed 3, baseline 1; fidelity 4/6. The earlier
