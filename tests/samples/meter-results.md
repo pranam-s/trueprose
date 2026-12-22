@@ -3,10 +3,10 @@
 Historical note: the "3/14 pass" verdict in the wave-5-era tables below
 was produced by an earlier meter build whose wrapped-line handling
 fragmented hard-wrapped text into fake sentences. That bug is fixed in
-the release; the current meter passes 14/14 (see docs/eval.md,
-"External dataset validation"). Tables kept as the calibration record.
+the release. The table below is the historical record from the buggy meter
+and is kept only as a calibration record; it is not the current result.
 
-Meter: `product/skills/trueprose/scripts/shape_stats.py --json` (run 2026-12-02 on
+Meter: `skills/trueprose/scripts/shape_stats.py --json` (run 2026-12-02 on
 provenance-stripped copies; punctuation values reconciled against the UTF-8
 originals minus the header's 2 artificial `--` and 1 semicolon).
 
@@ -29,8 +29,8 @@ originals minus the header's 2 artificial `--` and 1 semicolon).
 | short-hn-tptacek-sctp.md | 122 | FAIL | 0.59 | 26 | 0.25 | 0.00 | 2 | 0.860 | 0 | 0 | not just x1 |
 | short-ml-alfke.md | 216 | FAIL | 0.54 | 37 | 0.20 | 0.69 | 1 | 0.820 | 2 | 0 | — |
 
-**Verdict: 3 / 14 verbatim human samples pass the skill's shape floors and
-ceilings.** The failures are dominated by rules the human corpus violates
+**Historical verdict (buggy meter): 3 / 14.** Current-build results are
+reported in `docs/eval.md`; the sample texts are withheld. The failures are dominated by rules the human corpus violates
 routinely, not by machine tells.
 
 ## Calibration summary — which floors/ceilings/lexicon entries misfire

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Corrected Wave 5 blind-evaluation totals to match the shipped ballots
+  (trueprose 9/18, seed 5/18, baseline 4/18) and the bench
+  false-positive rate to 4/46 shipped human entries; removed a phantom
+  manifest record from the bench results.
+- Marked the calibration table as the historical (buggy-meter) record
+  and documented which evaluation artifacts are withheld.
+- Added NOTICE attributing MIT-licensed upstream benchmark material.
+
 ## 1.0.0 (2026-12-02)
 
 Initial release.

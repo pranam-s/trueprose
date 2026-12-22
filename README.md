@@ -10,8 +10,8 @@ $ trueprose-writer, humanize this README intro:
   "In today's fast-paced development landscape, leveraging robust tooling is
   not just a convenience, it's a paradigm shift. Let's dive in."
 $ trueprose-writer:
-  This tool keeps local dev URLs working when the network drops. It watches
-  your hosts file and rewrites entries on the fly.
+  Tooling moves fast, and good tools are more than a convenience: they
+  change how you work. Let's look closer.
 ```
 
 ## Why this one
@@ -88,31 +88,32 @@ live. No config files, no keys, nothing to build.
 From the December 2026 blind evaluation (3 independent judges, anonymized
 candidates, 6 genres; protocol and artifacts in `docs/eval.md`):
 
-| Condition | Blind 1st places (9 drafts, 3 judges each) | Meter pass (shipped outputs) | Claim fidelity |
+| Condition | Blind 1st places (6 drafts, 3 judges each; 18 ballots) | Meter pass (shipped outputs) | Claim fidelity |
 |---|---|---|---|
-| **trueprose (release build)** | **10 / 18** | 6 / 6 | **6/6 clean** (final build audited clean; the audit of an earlier build drove the release fixes) |
+| **trueprose (release build)** | **9 / 18** | 6 / 6 | **6/6 clean** (final build audited clean; the audit of an earlier build drove the release fixes) |
 | popular humanizer skill | 5 / 18 | 2 / 6 | 4/6 (invented mechanisms, hedge flips) |
-| no-skill baseline | 3 / 18 | 3 / 6 | 5/6 clean |
+| no-skill baseline | 4 / 18 | 3 / 6 | 5/6 clean |
 
 Six drafts, three judges; ballots ship in `tests/eval/judges/`. Wave-2 (earlier build, shipped ballots):
 trueprose 14/18 firsts, seed 3, baseline 1; fidelity 4/6. The earlier
 build won more ballots by rewriting aggressively and also mutated claims;
 the final build holds fidelity absolutely. Per-draft in the final waves:
-trueprose dominates email, blog, Slack and release notes; the seed skill
+trueprose leads on email, blog and Slack ballots, while the baseline took the release-notes drafts; the seed skill
 wins README and docs ballots on some judges because on fact-thin sources
 it invents confident, domain-plausible detail (a "generates migrations
 from the diff" mechanism the source never claims), and model judges
 reward confident specificity even when fabricated. Our fact gate forbids
-that by design. See `docs/eval.md`, "Why 10 and not 14", for the full
+that by design. See `docs/eval.md`, "Why 9 and not 14", for the full
 analysis.
 
 - Voice mode: **4/5** same-author plausibility vs **2/5** without the
   sample (blind judge, real human blogger as target).
-- Meter false-positive rate on 50 human texts it had never seen (public
-  research corpora): **8.5%** (4 of 47 entries); 14/14 on our calibration corpus.
+- Meter false-positive rate on shipped human-side entries from public
+  research corpora: **8.7%** (4 of 46; calibration samples are documented
+  in `tests/samples/meter-results.md`, texts withheld).
 - Benchmark replication (third-party harness, verbatim prompt and judge
   rubric): facts **9/9**, AI-tell count 1→0, em-dashes 6→0, reads_human
-  **4/5** and **3-4/5** across the two English test texts (judge
+  **4/5** and **3/5** across the two English test texts (judge
   draws vary ±1; the clean story is returned byte-identical by design).
   Details in `docs/eval.md`.
 
@@ -137,7 +138,7 @@ the back half doesn't revert to its old register.
 ```
 skills/trueprose/        the skill (install this folder)
   SKILL.md               method, procedures, gate
-  references/            lexicon · voice · genres · detectors · evidence
+  references/            lexicon · voice · genres · detectors
   scripts/               shape_stats.py · facts_diff.py · scrub.py (stdlib-only)
 integrations/            per-harness wrappers, portable rules, subagent body
 docs/                    install · methodology · evaluation protocol + results
@@ -158,5 +159,5 @@ you hand it.
 ## License
 
 MIT. It builds on the open literature and the open-source humanizer
-skills that came before; the ideas were paraphrased and tested, and no
-licensed code or text was copied.
+skills that came before; the ideas were paraphrased and tested. Third-party benchmark inputs
+and the mirrored scorer in `tests/selfeval/` are MIT-licensed (see `NOTICE`).

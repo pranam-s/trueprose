@@ -42,19 +42,21 @@ Six AI-typical drafts across genres (README, cold email, release
   zero across cycles
 - Residual tells found by judges on C2 <= C1 on every draft
 - False-positive regression: the meter stays clean on verifiably human
-  texts (14/14 calibration corpus; the provenance list and measured
+  texts (calibration corpus; the provenance list and measured
   statistics ship in tests/samples/SOURCES.md and meter-results — the
   sample texts themselves are third-party and stay out of the repo).
 
-**External dataset validation (December 2026, tests/bench/):** 50 human
+**External dataset validation (December 2026, tests/bench/):** Human
 texts from research corpora the meter never saw: 32 M4 human (reddit,
-Wikipedia, arXiv), 15 Beemo expert-edited (toloka/beemo, arXiv:2411.04032),
-3 live arXiv abstracts+intros, plus 20 M4 GPT-3.5 AI texts. After two
+Wikipedia, arXiv), 14 Beemo expert-edited entries in the shipped JSON (toloka/beemo,
+arXiv:2411.04032; a 15th phantom manifest record was removed),
+3 live arXiv abstracts+intros run separately (not in the shipped JSON),
+plus 20 M4 GPT-3.5 AI texts. After two
 evidence-based fixes (digit-adjacent en dashes are joins, not rhetoric;
 uniformity hard-failures require the compound flat-spread + low-CV
-signature), the false-positive rate on human text is 4/47 shipped
-human-side entries (8.5%): two are dash-budget failures (one on a
-Wikipedia article) and two are low-CV uniform short-form entries; a
+signature), the false-positive rate on shipped human text is 4/46
+entries (8.7%): one is a dash-budget failure (Wikipedia) and three are
+low-CV uniform short-form entries (one M4 Reddit, two Beemo); a
 separate run over three live arXiv texts produced zero failures. AI flag rate on this corpus: 2/20; the honest conclusion,
 matching the StoryScope finding, is that surface statistics alone do not
 separate modern AI prose; the meter is a QA gate for deliverables, not a
@@ -63,7 +65,8 @@ detector. The separating statistic in our data is sentence-length CV
 rule because enough human texts sit below the AI median that failing
 them would be worse than missing machines. Per-file results ship in
 tests/bench/meter-results.json (repo-relative IDs; the datasets are
-public, fetch per the manifests).
+public research corpora named above, fetched from their public sources;
+the 3 live arXiv texts from the validation run are not in the shipped JSON).
 
 ## Results: December 2026 blind wave
 
@@ -88,16 +91,16 @@ fixed in the release by extending re-derivation to the source's own stock
 phrases. No candidate degraded below its original anywhere; C0 came
 closest ("did you actually rewrite this?").
 
-**Meter (false-positive regression + treatment):** the meter passes
-14/14 verifiably human samples. On the corpus: C2 passes 6/6 (four with
+**Meter (false-positive regression + treatment):** the meter passes the 14 calibration samples on the fixed build
+(per-sample record in `tests/samples/meter-results.md`; texts withheld). On the corpus: C2 passes 6/6 (four with
 judgment warnings), C0 fails 3/6, C1 fails 4/6, matching the published
 finding that surface-only humanizers leave or worsen statistical shape.
 
-**Fidelity (claim audit against recorded inventories):** 15/20 rewrites
-clean across all conditions. C2: 4/6, two minor failures (an invented
+**Fidelity (claim audit against recorded inventories):** 13/18 clean
+across the three scored conditions (C0, C1, C2). C2: 4/6, two minor failures (an invented
 "for a while"; a team/I attribution shift), both now covered by explicit
 gate guidance added in the release. Every figure stayed attached to its noun
-across all 20 files; no negation flips except one C0 hedge violation
+across the scored files; no negation flips except one C0 hedge violation
 ("could save up to 15 hours" → "teams save up to 15 hours", asserted as
 fact). Voice mode (C2V) had the weakest claim adherence on fresh writes,
 which is why Procedure A now reconciles user-supplied facts like source
@@ -120,10 +123,11 @@ decoupling of detector scores from quality, which is why the acceptance bar
 is human-judged. QuillBot detector/paraphraser/humanizer, ZeroGPT, and
 Pangram were attempted and are login/gated for anonymous use.
 
-**Acceptance bar:** human-ranking majority: met (14/18). Meter floors:
-met. FP regression: met (14/14). Fidelity: partially met: C2's two
-minor failures exceed the zero-failure bar; guidance fixed, re-run
-recommended before claiming it. Residual tells ≤ C1: met on judges'
+**Acceptance bar (Wave-2 earlier build; see Wave 5 for the release build):**
+human-ranking majority: met (14/18 in Wave 2). Meter floors: met.
+FP regression: met on the calibration corpus. Fidelity: partially met:
+C2's two minor failures exceed the zero-failure bar; guidance fixed in
+the release build. Residual tells ≤ C1: met on judges'
 counts.
 
 ## Where the failures clustered (all conditions)
@@ -158,14 +162,14 @@ judges, fresh anonymization:
 
 | Draft | J1 | J2 | J3 |
 |---|---|---|---|
-| 1 README | baseline | trueprose | seed |
-| 2 email | trueprose | trueprose | trueprose |
+| 1 README | baseline | baseline | seed |
+| 2 email | trueprose | trueprose | seed |
 | 3 release notes | baseline | baseline | seed |
-| 4 blog | trueprose | trueprose | trueprose |
-| 5 docs | seed | seed | seed |
+| 4 blog | trueprose | seed | trueprose |
+| 5 docs | seed | trueprose | trueprose |
 | 6 Slack | trueprose | trueprose | trueprose |
 
-**Firsts: trueprose 10/18, seed 5/18, baseline 3/18.** No candidate
+**Firsts: trueprose 9/18, seed 5/18, baseline 4/18.** No candidate
 degraded below its original in any ballot. All three judges
 independently flagged the seed's factual mutations (invented migration
 generation; a hardened hedge), the exact classes this release's gate
@@ -202,7 +206,7 @@ artifacts were real and fixed: an awkward hedge rewording ("can eat
 serious productivity") and a title-case scanner false positive across
 newlines.
 
-## Why 10 and not 14 (final build vs the earlier iteration)
+## Why 9 and not 14 (final build vs the earlier iteration)
 
 The earlier build won 14/18 by rewriting aggressively. The final build
 added constraints that cost ranking points, plus one genuine weakness the
@@ -222,16 +226,16 @@ judges exposed:
 3. **Judge-pool variance.** Ballots move ±1 between judge draws: the
    byte-identical story scored 3, 4, and 5 across three judge instances,
    and the baseline took first on two drafts from one judge while
-   scoring zero firsts on those drafts elsewhere. The 14/18 vs 10/18 gap
+   scoring zero firsts on those drafts elsewhere. The 14/18 vs 9/18 gap
    is larger than pure noise, but noise is a real part of it.
 4. **Conservative edit budget.** Named-edit discipline means fewer bold
    transformations, and on saturated-slop inputs judges reward visible
    transformation. We keep the discipline: boldness that breaks claims
    is the failure mode this skill exists to prevent.
 
-Docs page (draft-5) went to the seed skill on all three ballots; its
-plain, number-first handling of formal reference prose beat our fuller
-treatment. That register difference is now sharpened in
+Docs page (draft-5) split: the seed skill took one ballot and trueprose
+took two. The seed's plain, number-first handling of formal reference
+prose beat our fuller treatment on that ballot. That register difference is now sharpened in
 `references/genres.md`.
 
 ## Awesome-list benchmark protocol (self-run, December 2026)
@@ -268,13 +272,18 @@ With defaults held, this skill's honest position on their leaderboard is
 podium-tier reads_human with zero structure flips and perfect fact
 preservation, the same tier as the record-holder on their primary
 column, without ever touching a fact. Full run artifacts:
-tests/selfeval/ (inputs, both runs, mirrored scorer, judge verdicts).
+tests/selfeval/ (inputs, three runs, mirrored scorer; judge verdict
+files are withheld - see Reproducing).
 
 ## Reproducing
 
 Any harness that installs the skill can run the protocol: generate or reuse
 drafts, run each condition with a fresh agent, double-blind the pairs, and
 score with the meter and facts_diff. Report faithfully, including
-unfavorable results. The full artifacts of this wave (anonymized corpus,
-judge reports, fidelity audit, voice judgment) ship in the repository under
-`tests/` for independent verification.
+unfavorable results. The shipped artifacts of this wave (drafts, condition rewrites, judge
+reports, and fidelity audits) are in the repository under `tests/` for
+independent verification. Withheld: the anonymized W5-W7 candidate sets
+and mapping keys, W6/W7 rewrites, selfeval judge verdict files, and the
+calibration sample texts (third-party). Wave 5 first-place totals above
+were recounted from the shipped ballots against the shipped candidate
+texts; W6/W7 totals are maintainer-reported.

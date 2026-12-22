@@ -1,0 +1,14 @@
+trueprose - third-party benchmark material
+============================================
+
+The MIT licence in LICENSE applies to trueprose's own skill text, scripts,
+and documentation. The benchmark material under tests/selfeval/ derives
+from the MIT-licensed upstream project zhuyansen/agent-skills-hub
+(ops/slop-runs; https://github.com/zhuyansen/agent-skills-hub): the test
+inputs and the mirrored scorer (tests/selfeval/score_selfeval.py) are
+upstream code used under that licence, credited inline in the scorer.
+
+Calibration and external-validation corpora are public research datasets
+(M4 and Beemo/toloka, plus the public texts listed in
+tests/samples/SOURCES.md). Sample texts are not redistributed in this
+repository; only measured statistics and results ship.

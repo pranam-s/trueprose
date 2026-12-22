@@ -1,5 +1,5 @@
 """Mirror of zhuyansen/agent-skills-hub ops/slop-runs/score_slop.py surface+facts
-scoring (verbatim logic, no judge API — the judge runs as a separate agent).
+scoring (MIT-licensed upstream, verbatim logic, no judge API — the judge runs as a separate agent).
 Usage: python score_selfeval.py INPUT.md REWRITE.md en
 """
 
