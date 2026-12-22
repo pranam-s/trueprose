@@ -92,7 +92,8 @@ phrases. No candidate degraded below its original anywhere; C0 came
 closest ("did you actually rewrite this?").
 
 **Meter (false-positive regression + treatment):** the meter passes the 14 calibration samples on the fixed build
-(per-sample record in `tests/samples/meter-results.md`; texts withheld). On the corpus: C2 passes 6/6 (four with
+(maintainer-reported; per-sample record withheld, historical table in
+`tests/samples/meter-results.md`). On the corpus: C2 passes 6/6 (four with
 judgment warnings), C0 fails 3/6, C1 fails 4/6, matching the published
 finding that surface-only humanizers leave or worsen statistical shape.
 
