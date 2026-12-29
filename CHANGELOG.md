@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 - 2026-12-29
 
 ### Fixed
 
@@ -41,7 +41,12 @@
   prose markers documented, series aggregate check in the files table.
 - `references/lexicon.md`: durable vs per-model tells section (durable core
   plus a dated, per-model snapshot).
-- `references/genres.md`: series and multi-document note.
+- `references/genres.md`: series and multi-document note; a dry-first email
+  closer note (templated warm closers are the filler tell) and an incident
+  postmortem convention (neutral third person, facts first, no performed
+  accountability).
+- `SKILL.md`: when in doubt, choose the drier option; warmth is a register,
+  not a default.
 - `README.md`, `docs/install.md`: document the new scripts and flags.
 
 ## 1.0.1 - 2026-12-22
