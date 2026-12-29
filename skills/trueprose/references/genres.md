@@ -1,8 +1,8 @@
 # Genre calibration
 
 Contents: README · documentation · email · blog · release notes · commits
-and PRs · Slack · cross-genre anchors · academic papers · fiction and
-poetry.
+and PRs · Slack · incident postmortems · cross-genre anchors · academic
+papers · fiction and poetry.
 
 The Gate and Principles are constant across genres; what changes is register,
 structure appetite, and where anchors come from. Pick the nearest genre and
@@ -51,6 +51,24 @@ adjust; hybrids are normal (a project update is half email, half release notes).
   to a colleague, but neither gets sales vocabulary ("thrilled to connect!").
 - Replying in a thread: lead with the decision; the other person wrote the
   context. Re-explaining it back is the wrong-reader tell at its worst.
+- Templated warm closers are email's filler tell: "I look forward to hearing
+  from you", "let me know if you have any questions", "don't hesitate to
+  reach out". Prefer a plain sign-off or one concrete next step. Warmth is
+  a register, not a default: keep it only when the relationship and the
+  sample carry it, and never stack it at the close.
+
+## Incident postmortems and status reports
+
+- Convention is neutral third person, facts first: impact, timeline, cause,
+  what fixed it. Do not stage accountability speeches ("our miss", "the
+  lesson is ours") — performed ownership reads forced to engineers who
+  write these weekly.
+- Ownership is a fact, not a tone: state the rollout decision in plain
+  terms once, with times and percentages attached, and move on.
+- Keep the response actions specific (what alerted, how long the status
+  page lagged, who responded). Cut evaluative praise ("remarkable speed
+  and professionalism") and future-facing reassurance ("committed to
+  excellence").
 
 ## Blog / essay
 
@@ -104,6 +122,15 @@ Wherever the genre allows specifics, pull them from the fact gate's S/K claims.
 If the source material has no anchors at all (a common case for drafted text),
 say so once in the output flag ("no specifics in source, add real numbers
 before publishing") rather than decorating the text with invented ones.
+
+### Series and multi-document work
+
+A series (chapters, a docs set, release-note runs) fails differently from a
+single text: every file can pass the per-file meter while the same phrases,
+openings, and paragraph shapes recur across the set. Run the aggregate check
+(`scripts/shape_stats.py --dir DIR`) for cross-document lexicon clusters, and
+vary openings, anchors, and paragraph arcs from document to document so the
+series does not read as one template stamped repeatedly.
 
 ## Academic papers
 

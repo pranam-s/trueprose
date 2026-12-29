@@ -38,6 +38,13 @@ three layers in order, and refuses the failure modes common to the category:
 - **A mechanical scrub.** `scripts/scrub.py` lists and fixes the character
   layer: zero-width and bidi characters, curly quotes, non-breaking spaces,
   tracking parameters. Code fences stay byte-identical.
+- **Reshape checks beyond the meter.** `scripts/overlap.py` flags a rewrite
+  that reuses half or more of the source's 6-word runs (a light edit, not a
+  re-derivation). `facts_diff.py --claims` reports changed negations, modals,
+  approximations, and absolutes. `shape_stats.py --dir DIR` catches phrases
+  repeated across a series, and unfenced code is kept out of prose counts by
+  a conservative line heuristic, with `<!-- prose:start -->` /
+  `<!-- prose:end -->` markers as an explicit override.
 - **Review mode.** Asked whether a text reads as AI, it runs the same gate,
   quotes each finding by audit number, and changes nothing.
 - **A countable gate.** The skill audits its own output with written
@@ -139,7 +146,7 @@ the back half doesn't revert to its old register.
 skills/trueprose/        the skill (install this folder)
   SKILL.md               method, procedures, gate
   references/            lexicon · voice · genres · detectors
-  scripts/               shape_stats.py · facts_diff.py · scrub.py (stdlib-only)
+  scripts/               shape_stats.py · facts_diff.py · overlap.py · scrub.py (stdlib-only)
 integrations/            per-harness wrappers, portable rules, subagent body
 docs/                    install · methodology · evaluation protocol + results
 tests/                   evaluation evidence (corpus, rewrites, judges, audits, bench)

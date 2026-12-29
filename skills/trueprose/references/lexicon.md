@@ -3,7 +3,8 @@
 Contents: assistant-register (§1) · staging/emphasis (§2) · rhythm and
 punctuation (§3) · inflation/authority (§4) · formatting (§5) · residue
 (§6) · wordiness and variation (§7b) · live lexicon December 2026 (§8) ·
-measured usage rates · updating this lexicon · do-not-fix list.
+measured usage rates · durable vs per-model tells · updating this lexicon ·
+do-not-fix list.
 
 Scan lists for the Gate. Drafting happens from the Principles in SKILL.md; these
 lists are read only against a finished draft, hit by hit, with written counts.
@@ -148,7 +149,8 @@ Model-fresh vocabulary habits, most reported since mid-2026 and absent from
 older lists. These age fastest; treat every release of this file as a snapshot.
 
 - Nouns/metaphors: load-bearing, substrate, surface(s), planes (data/management),
-  slices, scaffolding, seams, fabric, tapestry, landscape, bedrock, cornerstone
+  slices, scaffolding, seams, fabric, tapestry, landscape, bedrock, cornerstone,
+  under the hood
 - Judgment phrases: honest take, genuine, root cause, the real fix, exact(ly)
   (as intensifier), fair point, worth flagging, sanity check, load-bearing X,
   "the shape of"
@@ -188,6 +190,30 @@ the one zero-tolerance class.
 | tells as clusters (≥5/300w) | consensus threshold |
 
 Sources: published detection research and community corpora; measurement notes live in the repository's docs.
+
+## Durable vs per-model tells
+
+Per-model evidence (Graphite "AI Tells", 9 models, 67,520 tell×model rows,
+via etodanik/deslop, Dec 2026; https://graphite.io/five-percent/research/ai-tells)
+splits this file in two. Family-specific words turn over fast: 55-72% of a
+family's tells differ between its two latest releases. Treat the list below
+as a durable core plus a dated snapshot, and run a per-model check on the
+family that wrote the text, or that you are.
+
+- **Durable core (sign-stable across model releases):** participial tails
+  (-ing clauses), nominalizations and importance flags, tradeoff dodges,
+  triads, word length, sentence-length shape (longest sentence, SD, skew),
+  request-relative length, and wh-question headings. Weight these first.
+- **Fragile / per-model snapshot:** the em dash habit, "delve"-class words,
+  and MTLD (direction reversed: model text now scores higher), plus the §8
+  live lexicon. Opus 5 sits at the human em dash rate while GPT-6 Astra and
+  Gemini 3.1 sit far below it, and "delve"/"tapestry" no longer separate
+  model from human text in that data. Check the family in play before
+  treating any of these as a tell, and never chase zero on them.
+
+Sources: Graphite "AI Tells" and the per-family tables in etodanik/deslop
+(https://github.com/etodanik/deslop), as reported in the repository's
+research notes.
 
 ## Updating this lexicon
 
