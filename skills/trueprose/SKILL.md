@@ -15,7 +15,7 @@ description: >
 license: MIT
 compatibility: Scripts need Python 3.8+ or uv; every check degrades gracefully to manual counting if scripts cannot run.
 metadata:
-  version: "1.0.0"
+  version: "1.0.2"
   author: pranam-s
   source: https://github.com/pranam-s/trueprose
 ---
