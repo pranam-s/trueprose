@@ -22,8 +22,22 @@ change. A hedge that falls while a strengthening counterpart rises
 (could -> will, may -> does) is reported as a possible strengthening; read
 the sentence before accepting it.
 
+With --claims (combinable with --academic), counts four claim classes in
+source and rewrite and reports every class total that differs:
+    negations       not, n't, never, no, none, nobody, nothing, neither, nor
+    modals          will, would, should, can, could, may, might, must
+    approximations  about, around, roughly, approximately, nearly, almost, up to
+    absolutes       always, every, all, none, never
+A changed class is a reported finding ("CLAIM-CLASS modals: src 2 -> rew 1
+(decreased 1)"): read the sentences, because an added "always" or a dropped
+"may" can strengthen a claim while every fact token stays intact. A class
+whose total holds but whose words swap (may -> will) is reported too
+("total unchanged; mix changed"). Counts are bag-of-words frequencies
+(never/none sit in two classes), not per-sentence alignment.
+
 Usage:
     python3 scripts/facts_diff.py SOURCE REWRITE [--json] [--academic]
+            [--claims]
 
 Exit codes: 0 = no differences found, 1 = differences found, 2 = usage/IO.
 Stdlib only.
@@ -100,6 +114,112 @@ STRONGER = {
     "approximately": ["exactly"],
     "roughly": ["exactly"],
 }
+
+
+# Claim classes (--claims): bag-of-words counts per class. A class total
+# that changes between source and rewrite is a reported finding, not a
+# verdict: the sentence decides whether the claim moved.
+CLAIM_CLASSES: list[tuple[str, list[tuple[str, re.Pattern[str]]]]] = [
+    (
+        "negations",
+        [
+            (label, re.compile(r"\b" + re.escape(label) + r"\b", re.IGNORECASE))
+            for label in (
+                "not",
+                "never",
+                "no",
+                "none",
+                "nobody",
+                "nothing",
+                "neither",
+                "nor",
+            )
+        ]
+        + [("n't", re.compile(r"n['\u2019]t\b", re.IGNORECASE))],
+    ),
+    (
+        "modals",
+        [
+            (w, re.compile(r"\b" + w + r"\b", re.IGNORECASE))
+            for w in (
+                "will",
+                "would",
+                "should",
+                "can",
+                "could",
+                "may",
+                "might",
+                "must",
+            )
+        ],
+    ),
+    (
+        "approximations",
+        [
+            (w, re.compile(r"\b" + w + r"\b", re.IGNORECASE))
+            for w in (
+                "about",
+                "around",
+                "roughly",
+                "approximately",
+                "nearly",
+                "almost",
+            )
+        ]
+        + [("up to", re.compile(r"\bup[ \t]+to\b", re.IGNORECASE))],
+    ),
+    (
+        "absolutes",
+        [
+            (w, re.compile(r"\b" + w + r"\b", re.IGNORECASE))
+            for w in ("always", "every", "all", "none", "never")
+        ],
+    ),
+]
+
+
+def claim_diff(src: str, rew: str) -> dict:
+    """Count the four claim classes in both texts; report every change.
+
+    A class is reported when its total changes or when its term mix changes
+    with the total unchanged (may -> will is one modal for one modal, but it
+    is still a claim-strength change the reader has to judge).
+    """
+    classes: list[dict] = []
+    for name, terms in CLAIM_CLASSES:
+        src_terms = {term: count_pattern(src, pat) for term, pat in terms}
+        rew_terms = {term: count_pattern(rew, pat) for term, pat in terms}
+        s, r = sum(src_terms.values()), sum(rew_terms.values())
+        delta = r - s
+        mix = {
+            term: {"source": src_terms[term], "rewrite": rew_terms[term]}
+            for term, _ in terms
+            if src_terms[term] != rew_terms[term]
+        }
+        classes.append(
+            {
+                "class": name,
+                "source": s,
+                "rewrite": r,
+                "delta": delta,
+                "direction": (
+                    "unchanged"
+                    if delta == 0
+                    else ("increased" if delta > 0 else "decreased")
+                ),
+                "mix_changed": bool(mix) and delta == 0,
+                "term_deltas": mix,
+                "terms_source": src_terms,
+                "terms_rewrite": rew_terms,
+                "changed": delta != 0 or bool(mix),
+            }
+        )
+    return {
+        "classes": classes,
+        "source": {c["class"]: c["source"] for c in classes},
+        "rewrite": {c["class"]: c["rewrite"] for c in classes},
+        "deltas": [c for c in classes if c["changed"]],
+    }
 
 
 def normalize(token: str) -> str:
@@ -217,6 +337,12 @@ def main() -> int:
         action="store_true",
         help="also audit hedge vocabulary and report count changes",
     )
+    ap.add_argument(
+        "--claims",
+        action="store_true",
+        help="also report claim-class count changes (negations, modals, "
+        "approximations, absolutes)",
+    )
     args = ap.parse_args()
 
     try:
@@ -243,16 +369,23 @@ def main() -> int:
     academic = academic_diff(src, rew) if args.academic else None
     if academic:
         issues += len(academic["deltas"]) + len(academic["strengthened"])
+    claims = claim_diff(src, rew) if args.claims else None
+    if claims:
+        issues += len(claims["deltas"])
 
     if args.as_json:
         payload: dict = dict(report)
         if academic is not None:
             payload["academic"] = academic
+        if claims is not None:
+            payload["claims"] = claims
         print(json.dumps(payload, indent=2, ensure_ascii=False))
         return 1 if issues else 0
 
-    if not report and not (
-        academic and (academic["deltas"] or academic["strengthened"])
+    if (
+        not report
+        and not (academic and (academic["deltas"] or academic["strengthened"]))
+        and not (claims and claims["deltas"])
     ):
         print(
             "facts_diff: no fact-token differences found. Still judge "
@@ -262,6 +395,8 @@ def main() -> int:
         if academic is not None:
             total = sum(academic["hedges_source"].values())
             print(f"ACADEMIC hedges: unchanged ({total} occurrence(s) in source).")
+        if claims is not None:
+            print("CLAIMS: all four claim classes unchanged.")
         return 0
 
     for label, diff in report.items():
@@ -280,6 +415,24 @@ def main() -> int:
     if academic and academic["strengthened"]:
         for line in academic["strengthened"]:
             print(f"STRENGTHENED {line} (possible hedge -> assertion; read it)")
+
+    if claims and claims["deltas"]:
+        for d in claims["deltas"]:
+            if d["delta"] != 0:
+                direction = "increased" if d["delta"] > 0 else "decreased"
+                print(
+                    f"CLAIM-CLASS {d['class']}: src {d['source']} -> rew "
+                    f"{d['rewrite']} ({direction} {abs(d['delta'])})"
+                )
+            else:
+                mix = ", ".join(
+                    f"{t} {v['source']}->{v['rewrite']}"
+                    for t, v in d["term_deltas"].items()
+                )
+                print(
+                    f"CLAIM-CLASS {d['class']}: src {d['source']} -> rew "
+                    f"{d['rewrite']} (total unchanged; mix changed: {mix})"
+                )
 
     print(
         f"facts_diff: {issues} difference(s). Every one needs a human "

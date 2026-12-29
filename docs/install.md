@@ -45,7 +45,17 @@ Windows use real copies (harnesses differ on symlink support).
 - **Auditing**: ask "does this read as AI, and why?" Review mode runs the
   gate, reports findings by number with quotes, and leaves the text alone.
 - **Measurement** (optional): `uv run skills/trueprose/scripts/shape_stats.py
-  FILE`; plain `python3` works too. Stdlib only, no dependencies.
+  FILE`; plain `python3` works too. Stdlib only, no dependencies. Unfenced
+  code is filtered by a conservative line heuristic (`--fences-only` turns it
+  off; `<!-- prose:start -->` / `<!-- prose:end -->` marks prose explicitly).
+  For a series, `shape_stats.py --dir DIR` aggregates lexicon hits across
+  every .md/.txt file in the folder and flags cross-document repetition.
+- **Claim and paraphrase checks** (optional): `scripts/facts_diff.py SOURCE
+  REWRITE` lists changed numbers, names, quotes, and citations; add
+  `--academic` for hedge counts and `--claims` for negations, modals,
+  approximations, and absolutes. `scripts/overlap.py SOURCE REWRITE` reports
+  how much of a rewrite's 6-word runs come from the source and warns at 50%
+  or more.
 - **Cleanup** (optional): `python3 skills/trueprose/scripts/scrub.py FILE`
   lists invisible-character and tracking-parameter fixes; add `--write` to
   apply them. Code fences are preserved.

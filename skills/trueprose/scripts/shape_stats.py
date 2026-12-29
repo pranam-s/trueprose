@@ -7,13 +7,15 @@ and scans for lexicon hits. Stdlib only; no dependencies.
 Usage:
     python3 scripts/shape_stats.py FILE [--json] [--lexicon FILE]
             [--lexicon-md references/lexicon.md] [--register default]
-            [--band 10-20] [--strict]
+            [--band 10-20] [--strict] [--fences-only]
+    python3 scripts/shape_stats.py --dir DIR [--json] [--lexicon FILE]
+            [--lexicon-md references/lexicon.md] [--fences-only]
 
 Checks are split into FAILURES (mechanical facts: dash budgets, curly
 quotes, residue phrases, shape floors/ceilings, lexicon clusters) and
 WARNINGS (judgment calls: lone lexicon hits, semicolons in working prose,
-decorative formatting). Exit codes: 0 = no failures, 1 = failures (or
-warnings under --strict), 2 = usage/IO error.
+decorative formatting, long-document recurrence). Exit codes: 0 = no
+failures, 1 = failures (or warnings under --strict), 2 = usage/IO error.
 
 A composite score is also reported: 100 minus 15 per failure and 3 per
 warning, floored at 0, capped at 90 when shape checks are skipped. It
@@ -24,6 +26,34 @@ Shape checks run on prose of 80+ words with 6+ sentences; shorter texts
 report shape as "skipped" and only the mechanical checks apply. The
 embedded lexicon tracks references/lexicon.md; --lexicon-md parses that
 file's bullet lists directly (best effort).
+
+Code/prose boundary (issue #1). Fenced blocks and inline code are always
+skipped. When code is not fenced (Google Docs / plain-text exports), each
+prose line also passes through a conservative looks_like_code()
+classifier: JS/TS statement keywords at line start, JSX tag lines, HTML
+entities in markup/JSX context, => / === / !==, symbol-only lines, and
+balanced-brace code with no terminal sentence punctuation are treated as
+code and excluded from sentence splitting, shape, punctuation, lexicon and
+artifact counts. This is a heuristic, not a parser: it errs toward prose,
+so terse code can slip through and oddly shaped prose can be dropped;
+report misclassified lines in the note. --fences-only disables it. Explicit
+markers override it: a line that is exactly <!-- prose:start --> opens a
+prose region and a line that is exactly <!-- prose:end --> closes it; when
+any such marker exists, lines outside prose regions are ignored entirely.
+(Marker comments inside code fences or backticked inline code are not
+markers, so documentation that mentions them does not arm them.)
+
+Artifacts: zero-width, variation-selector and bidi characters are scanned
+on the whole file; non-ASCII homoglyph and utm-parameter scans run on prose
+only, and Unicode Box Drawing (U+2500-257F) and Block Elements
+(U+2580-259F) are never counted as homoglyphs (issue #2).
+
+Long documents (> 800 words) get a recurrence warning for each lexicon
+phrase denser than 1 per 1,000 words. --dir DIR aggregates lexicon hits
+across every .md/.txt file in DIR and flags a phrase as an aggregate
+cluster when its aggregate density is >= 5 per 300 words or when it appears
+in >= 25% of the files (at least 2 files) — the cross-document repetition
+check for a series. Exit 1 if any aggregate flag fires.
 """
 
 from __future__ import annotations
@@ -42,6 +72,11 @@ CV_BAND = (
     0.35,
     1.3,
 )  # observed human sentence-length CV neighborhood (14-sample corpus, Dec 2026)
+LONG_DOC_WORDS = 800  # recurrence warnings start above this many words
+RECURRENCE_PER_1K = 1.0  # warn when a phrase exceeds this density
+AGG_DENSITY_PER_300W = 5.0  # aggregate cluster threshold
+AGG_FILE_SHARE = 0.25  # ... or appears in >= 25% of files
+AGG_MIN_FILES = 2  # ... with at least this many files
 
 # Zero-tolerance chat residue (SKILL.md gate: fail on any hit).
 RESIDUE = [
@@ -127,10 +162,20 @@ STYLE = [
     "elevate your",
     "embark on a journey",
     "in the ever-evolving",
+    "under the hood",
 ]
 
-CODE_FENCE = re.compile(r"```.*?```", re.DOTALL)
+# Code/prose boundary. Fences are tick or tilde runs; inline code is one
+# backtick span on a line. HTML comments are blanked (newlines kept) so
+# marker line indices stay aligned with the raw file.
+FENCE_OPEN = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
+FENCE_CLOSE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})[ \t]*$")
 INLINE_CODE = re.compile(r"`[^`]*`")
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
+# Markers must be HTML comments on their own line (outside code fences and
+# not inside an inline code span, so documenting the marker never arms it).
+PROSE_START = re.compile(r"^\s*<!--\s*prose:start\s*-->\s*$", re.IGNORECASE)
+PROSE_END = re.compile(r"^\s*<!--\s*prose:end\s*-->\s*$", re.IGNORECASE)
 HEADING = re.compile(r"^#{1,6}\s")
 BULLET = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[\"'(\[*]?[A-Z0-9])")
@@ -161,6 +206,42 @@ BOLD_LABEL = re.compile(r"\*\*[^*\n]{1,40}:?\*\*:?")
 EMOJI = re.compile(r"[\U0001F300-\U0001FAFF\u2190-\u21FF\u2600-\u27BF]")
 SENTINEL = "\x00"
 
+# Unfenced-code heuristic (issue #1): conservative, syntax-evidenced.
+ENTITY = re.compile(r"&(?:[A-Za-z][A-Za-z0-9]{1,10}|#\d{1,5}|#x[0-9A-Fa-f]{1,5});")
+ENTITY_AT_END = re.compile(
+    r"&(?:[A-Za-z][A-Za-z0-9]{1,10}|#\d{1,5}|#x[0-9A-Fa-f]{1,5});\s*$"
+)
+TAG_START = re.compile(r"^</?[A-Za-z][A-Za-z0-9._-]*(?:\s[^<>]*?)?/?>")
+TAG_CLOSE_END = re.compile(r"</[A-Za-z][A-Za-z0-9._-]*\s*>\s*$")
+ANY_TAG = re.compile(r"</?[A-Za-z][A-Za-z0-9._-]*(?:\s[^<>]*?)?/?>")
+JS_STATEMENT = [
+    # import x from '...' | import '...' | import { ... } | import * as x
+    re.compile(
+        r"^import\s+(?:['\"`]|type\s+[\w$*{]|\{[^}]*\}|\*\s+as\s+"
+        r"|[\w$]+\s*(?:,\s*\{[^}]*\}\s*)?from\s+['\"\w$])"
+    ),
+    re.compile(
+        r"^export\s+(?:default\b|const\b|let\b|var\b|function\b|class\b"
+        r"|async\b|type\b|interface\b|enum\b|\{|\*)"
+    ),
+    re.compile(r"^function\s*\*?\s*[\w$]*\s*\("),
+    re.compile(r"^(?:const|let|var)\s+[A-Za-z_${[][\w${}\[\],\s]*(?::[^=]+)?="),
+    re.compile(
+        r"^return\s*(?:;|\(|\{|\[|<|['\"`]|(?:null|true|false|this|await)\b"
+        r"|[\w$]+\(|[\w$]+(?:\.\w+)+|[\w$]+;)"
+    ),
+    re.compile(r"^(?:if|for|while|switch|catch)\s*\("),
+    re.compile(r"^class\s+[A-Z_$][\w$]*(?:\s|\{|$)"),
+    re.compile(r"^interface\s+[A-Z_$][\w$]*(?:\s|\{|$)"),
+    re.compile(r"^type\s+[A-Z_$][\w$]*(?:<[^>]*>)?\s*="),
+    re.compile(r"^async\s+(?:function\b|\(|[\w$]+\s*=>)"),
+    re.compile(r"^await\s+(?:new\b|[\w$]+\s*[.(])"),
+    re.compile(r"^try\s*\{"),
+    re.compile(r"^new\s+[A-Za-z_$][\w$.]*(?:<[^>]*>)?\("),
+    re.compile(r"^throw\s+(?:new\b|['\"`]|[\w$]+\s*\()"),
+    re.compile(r"^break\s*(?:;|[A-Za-z_$][\w$]*\s*;?)$"),
+]
+
 
 def read_text(path: Path) -> tuple[str, str]:
     raw = path.read_bytes()
@@ -184,27 +265,186 @@ def restore(text: str) -> str:
     return text.replace(SENTINEL, ".")
 
 
-def prose_lines(raw: str) -> list[tuple[str, bool]]:
-    """Return (merged_line, was_bullet) pairs with noise removed and wrapped
-    paragraphs joined. Structural standalone lines — salutations, signatures,
-    subject lines: a single-line paragraph that is short and has no end
-    punctuation — are dropped like headings."""
-    text = CODE_FENCE.sub(" ", raw)
-    text = INLINE_CODE.sub(" ", text)
-    out = []
-    for block in re.split(r"\n\s*\n", text):
-        lines = [l.strip() for l in block.splitlines() if l.strip()]
-        if not lines:
+def _jsx_line(s: str) -> bool:
+    """True when the whole stripped line is a JSX/HTML tag line."""
+    if not (s.startswith("<") and s.endswith(">")):
+        return False
+    m = TAG_START.match(s)
+    if not m:
+        return False
+    if m.end() == len(s):
+        return True
+    return bool(TAG_CLOSE_END.search(s))
+
+
+def looks_like_code(line: str) -> bool:
+    """Conservative per-line classifier for unfenced code (issue #1).
+
+    True when a line reads as JS/TS/JSX rather than prose:
+      - contains => or === or !==
+      - symbol-only line (brackets/braces/semicolons, no letters or digits)
+      - HTML entity in markup/JSX context (a tag, 2+ entities, or a trailing
+        entity); a lone leaked entity in a prose line stays prose
+      - JSX tag line: <Tag ...> / </Tag> / <Tag>...</Tag>
+      - JS/TS statement: keyword at line start plus code-shaped syntax
+      - balanced-brace code: { not glued to a word (so N_{tot} stays prose),
+        { } and ( ) balanced, no terminal . ! ?
+
+    A heuristic, not a parser. It requires syntax evidence so wrapped prose
+    lines starting "for example" or "new tools" stay prose; terse code
+    without punctuation can slip through, and prose shaped like the patterns
+    above can be dropped. Report misclassifications in the note;
+    --fences-only turns the classifier off, and prose:start/end markers
+    override it.
+    """
+    s = line.strip()
+    if not s:
+        return False
+    if "=>" in s or "===" in s or "!==" in s:
+        return True
+    if not re.search(r"[A-Za-z0-9]", s) and re.search(r"[{}()\[\];=<>]", s):
+        return True
+    ents = ENTITY.findall(s)
+    jsx = _jsx_line(s)
+    if ents and (jsx or ANY_TAG.search(s) or len(ents) >= 2 or ENTITY_AT_END.search(s)):
+        return True
+    if jsx:
+        return True
+    if any(rx.match(s) for rx in JS_STATEMENT):
+        return True
+    brace_start = re.search(r"(?:^|[\s(,:=\[])\{", s)
+    if (
+        brace_start is not None
+        and s.count("{") == s.count("}")
+        and s.count("(") == s.count(")")
+        and not re.search(r"[.!?][\"'\)\]]?$", s)
+    ):
+        return True
+    return False
+
+
+def _fence_step(
+    line: str, in_fence: bool, fence_char: str, fence_len: int
+) -> tuple[bool, str, int, bool]:
+    """Advance Markdown fence state for one line (returns is_fence_line)."""
+    line = line.rstrip("\r")  # CRLF files: split("\n") leaves a trailing \r
+    if not in_fence:
+        m = FENCE_OPEN.match(line)
+        if m:
+            tok = m.group(1)
+            return True, tok[0], len(tok), True
+        return False, "", 0, False
+    m = FENCE_CLOSE.match(line)
+    if m:
+        tok = m.group(1)
+        if tok[0] == fence_char and len(tok) >= fence_len:
+            return False, "", 0, True
+    return True, fence_char, fence_len, False
+
+
+def _marker_lines(raw: str) -> tuple[bool, set[int]]:
+    """Locate <!-- prose:start --> ... <!-- prose:end --> regions (outside
+    fences). Returns (marker_mode, 0-based line indices inside regions)."""
+    in_fence, fc, fl = False, "", 0
+    marker_mode = False
+    inside = False
+    keep: set[int] = set()
+    for i, line in enumerate(raw.split("\n")):
+        in_fence, fc, fl, is_fence = _fence_step(line, in_fence, fc, fl)
+        if is_fence or in_fence:
             continue
+        scan = INLINE_CODE.sub(" ", line)
+        if PROSE_START.match(scan):
+            marker_mode = True
+            inside = True
+            continue
+        if PROSE_END.match(scan):
+            inside = False
+            continue
+        if inside:
+            keep.add(i)
+    return marker_mode, keep
+
+
+def extract_prose(raw: str, *, fences_only: bool = False) -> dict:
+    """Split a document into prose blocks, prose-only text, and code counts.
+
+    Fenced code (``` or ~~~) and inline code are always removed. Lines the
+    unfenced-code heuristic classifies as code are dropped unless
+    fences_only. When <!-- prose:start --> / <!-- prose:end --> markers
+    exist, only lines inside marked regions count. HTML comments are blanked
+    with newlines preserved so line indices stay aligned.
+    """
+    marker_mode, keep = _marker_lines(raw)
+    text = HTML_COMMENT.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), raw)
+    blocks: list[list[tuple[str, bool]]] = []
+    cur: list[tuple[str, bool]] = []
+    prose_parts: list[str] = []
+    in_fence, fc, fl = False, "", 0
+    unfenced = 0
+    fenced_lines = 0
+
+    def flush() -> None:
+        nonlocal cur
+        if cur:
+            blocks.append(cur)
+            cur = []
+
+    for i, line in enumerate(text.split("\n")):
+        in_fence, fc, fl, is_fence = _fence_step(line, in_fence, fc, fl)
+        if is_fence:
+            flush()
+            fenced_lines += 1
+            continue
+        if in_fence:
+            continue
+        if marker_mode and i not in keep:
+            flush()
+            continue
+        if not line.strip():
+            flush()
+            continue
+        if HEADING.match(line.strip()):
+            flush()
+            prose_parts.append(INLINE_CODE.sub(" ", line).strip())
+            continue
+        content = INLINE_CODE.sub(" ", line).strip()
+        if not content:
+            continue
+        is_bullet = bool(BULLET.match(content))
+        if is_bullet:
+            content = BULLET.sub("", content).strip()
+        if not content:
+            continue
+        if not fences_only and looks_like_code(content):
+            unfenced += 1
+            continue
+        prose_parts.append(content)
+        cur.append((content, is_bullet))
+    flush()
+    return {
+        "blocks": blocks,
+        "prose_text": "\n".join(prose_parts),
+        "unfenced_code_lines": unfenced,
+        "fenced_lines": fenced_lines,
+        "marker_mode": marker_mode,
+    }
+
+
+def prose_lines(blocks: list[list[tuple[str, bool]]]) -> list[tuple[str, bool]]:
+    """Return (merged_line, was_bullet) pairs with wrapped paragraphs joined.
+    Structural standalone lines — salutations, signatures, subject lines: a
+    single-line paragraph that is short and has no end punctuation — are
+    dropped like headings."""
+    out: list[tuple[str, bool]] = []
+    for block in blocks:
         merged: list[tuple[str, bool]] = []
         pending: list[str] = []
-        for line in lines:
-            if HEADING.match(line):
+        for line, is_bullet in block:
+            if is_bullet:
+                merged.append((line, True))
                 continue
-            if BULLET.match(line):
-                merged.append((BULLET.sub("", line).strip(), True))
-                continue
-            pending.append(BULLET.sub("", line).strip())
+            pending.append(line)
         if pending:
             merged.append((" ".join(pending), False))
         for line, is_bullet in merged:
@@ -217,7 +457,6 @@ def prose_lines(raw: str) -> list[tuple[str, bool]]:
                 continue
             if line:
                 out.append((line, is_bullet))
-    return out
     return out
 
 
@@ -269,15 +508,15 @@ def parse_lexicon_md(path: Path) -> list[str]:
     return phrases
 
 
-def paragraph_arcs(text: str) -> tuple[int, int]:
+def paragraph_arcs(blocks: list[list[tuple[str, bool]]]) -> tuple[int, int]:
     """Count (multi-sentence paragraphs, open-short-close-long paragraphs)."""
     multi = 0
     arc = 0
-    for block in re.split(r"\n\s*\n", text):
-        block = block.strip()
-        if not block or BULLET.match(block) or HEADING.match(block):
+    for block in blocks:
+        if not block or any(is_bullet for _, is_bullet in block):
             continue
-        sents = sentences([(l, False) for l in block.splitlines()])
+        text = " ".join(line for line, _ in block)
+        sents = sentences([(text, False)])
         if len(sents) < 3:
             continue
         multi += 1
@@ -287,11 +526,140 @@ def paragraph_arcs(text: str) -> tuple[int, int]:
     return multi, arc
 
 
+def run_aggregate(
+    dir_path: Path,
+    style: list[str],
+    residue: list[str],
+    fences_only: bool,
+    as_json: bool,
+) -> int:
+    """Cross-document lexicon aggregation (--dir DIR): the series check."""
+    if not dir_path.is_dir():
+        print(f"not a directory: {dir_path}", file=sys.stderr)
+        return 2
+    files = sorted(
+        p
+        for p in dir_path.iterdir()
+        if p.is_file() and p.suffix.lower() in (".md", ".txt")
+    )
+    if not files:
+        print(f"no .md/.txt files in {dir_path}", file=sys.stderr)
+        return 2
+
+    style_stats: dict[str, dict] = {}
+    residue_stats: dict[str, dict] = {}
+    total_words = 0
+    for p in files:
+        try:
+            raw, _ = read_text(p)
+        except OSError as e:
+            print(f"cannot read {p}: {e}", file=sys.stderr)
+            return 2
+        ex = extract_prose(raw, fences_only=fences_only)
+        lines = prose_lines(ex["blocks"])
+        total_words += sum(word_count(l) for l, _ in lines)
+        for table, phrases in ((style_stats, style), (residue_stats, residue)):
+            for phrase in phrases:
+                n = count_hits(ex["prose_text"], phrase)
+                if n:
+                    rec = table.setdefault(phrase, {"hits": 0, "files": 0})
+                    rec["hits"] += n
+                    rec["files"] += 1
+
+    n_files = len(files)
+    phrases: list[dict] = []
+    flags = 0
+    for phrase, rec in style_stats.items():
+        density = rec["hits"] / max(1.0, total_words / 300)
+        reasons: list[str] = []
+        if density >= AGG_DENSITY_PER_300W:
+            reasons.append(
+                f"aggregate density {density:.1f}/300w >= {AGG_DENSITY_PER_300W:g}"
+            )
+        if rec["files"] >= AGG_MIN_FILES and rec["files"] / n_files >= AGG_FILE_SHARE:
+            reasons.append(
+                f"appears in {rec['files']}/{n_files} files (>=25%, >=2 files)"
+            )
+        phrases.append(
+            {
+                "phrase": phrase,
+                "hits": rec["hits"],
+                "files": rec["files"],
+                "files_total": n_files,
+                "density_per_300w": round(density, 2),
+                "flag": bool(reasons),
+                "reasons": reasons,
+            }
+        )
+    phrases.sort(key=lambda r: (not r["flag"], -r["hits"], r["phrase"]))
+    flags += sum(1 for r in phrases if r["flag"])
+    residue_rows: list[dict] = []
+    for phrase, rec in sorted(residue_stats.items()):
+        flags += 1
+        residue_rows.append(
+            {
+                "phrase": phrase,
+                "hits": rec["hits"],
+                "files": rec["files"],
+                "files_total": n_files,
+            }
+        )
+
+    if as_json:
+        print(
+            json.dumps(
+                {
+                    "mode": "dir",
+                    "dir": str(dir_path),
+                    "files": n_files,
+                    "words": total_words,
+                    "phrases": phrases,
+                    "residue": residue_rows,
+                    "flags": flags,
+                    "pass": flags == 0,
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
+    else:
+        print(f"{dir_path}: {n_files} files, {total_words} words [aggregate]")
+        if not phrases and not residue_rows:
+            print("  lexicon: no hits across the directory")
+        for r in phrases:
+            dens = f"{r['density_per_300w']:.1f}/300w"
+            base = (
+                f"  style {r['phrase']!r}: {r['hits']} hits in "
+                f"{r['files']}/{n_files} files ({dens})"
+            )
+            if r["flag"]:
+                print(f"{base} — FLAG aggregate cluster: {'; '.join(r['reasons'])}")
+            else:
+                print(base)
+        for r in residue_rows:
+            print(
+                f"  residue {r['phrase']!r}: {r['hits']} hits in "
+                f"{r['files']}/{n_files} files — FLAG residue (zero tolerance)"
+            )
+        if flags:
+            print(f"  RESULT: FAIL ({flags} aggregate flag(s))")
+        else:
+            print("  RESULT: PASS")
+    return 1 if flags else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    ap.add_argument("file", type=Path)
+    ap.add_argument("file", type=Path, nargs="?", default=None)
+    ap.add_argument(
+        "--dir",
+        type=Path,
+        default=None,
+        dest="dir_path",
+        help="aggregate lexicon hits across every .md/.txt file in DIR",
+    )
     ap.add_argument("--json", action="store_true", dest="as_json")
     ap.add_argument(
         "--lexicon",
@@ -313,6 +681,11 @@ def main() -> int:
     ap.add_argument(
         "--strict", action="store_true", help="treat warnings as failures for exit code"
     )
+    ap.add_argument(
+        "--fences-only",
+        action="store_true",
+        help="disable the unfenced-code line heuristic (fences only)",
+    )
     args = ap.parse_args()
 
     try:
@@ -328,14 +701,10 @@ def main() -> int:
         print(f"invalid --band {args.band!r}: expected e.g. 10-20", file=sys.stderr)
         return 2
 
-    try:
-        text, encoding_used = read_text(args.file)
-        # Strip HTML comments before anything counts them (delimiters are
-        # two hyphens and would fake dash hits in annotated files).
-        text = re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
-    except OSError as e:
-        print(f"cannot read {args.file}: {e}", file=sys.stderr)
-        return 2
+    if args.dir_path is None and args.file is None:
+        ap.error("FILE or --dir DIR is required")
+    if args.dir_path is not None and args.file is not None:
+        ap.error("give FILE or --dir DIR, not both")
 
     try:
         if args.lexicon:
@@ -356,7 +725,23 @@ def main() -> int:
         print(f"cannot read lexicon: {e}", file=sys.stderr)
         return 2
 
-    lines = prose_lines(text)
+    if args.dir_path is not None:
+        return run_aggregate(
+            args.dir_path, style, residue, args.fences_only, args.as_json
+        )
+
+    try:
+        raw, encoding_used = read_text(args.file)
+    except OSError as e:
+        print(f"cannot read {args.file}: {e}", file=sys.stderr)
+        return 2
+
+    # HTML comments are blanked inside extract_prose (newlines preserved), so
+    # annotation delimiters never fake dash hits and marker indices stay put.
+    extracted = extract_prose(raw, fences_only=args.fences_only)
+    blocks = extracted["blocks"]
+    prose_text = extracted["prose_text"]
+    lines = prose_lines(blocks)
     sents = sentences(lines)
     counts = [word_count(s) for s, _ in sents]
     prose_counts = [word_count(s) for s, b in sents if not b]
@@ -375,6 +760,9 @@ def main() -> int:
         "sentences": len(sents),
         "sentence_counts": counts,
         "shape": "run",
+        "prose_markers": extracted["marker_mode"],
+        "unfenced_code_lines": extracted["unfenced_code_lines"],
+        "fenced_code_lines": extracted["fenced_lines"],
     }
 
     shape_ok = n_words >= MIN_WORDS_FOR_SHAPE and len(counts) >= MIN_SENTS_FOR_SHAPE
@@ -489,7 +877,7 @@ def main() -> int:
                 f"observed human neighborhood {CV_BAND}"
             )
 
-        multi, arcs = paragraph_arcs(text)
+        multi, arcs = paragraph_arcs(blocks)
         st["paragraphs_multisent"] = multi
         st["paragraph_arcs_shortlong"] = arcs
         if multi >= 3 and arcs / multi > 0.5:
@@ -498,25 +886,33 @@ def main() -> int:
                 "short and close long — vary the arcs"
             )
 
+    # HTML entities leaked into prose (&apos;, &nbsp;) are counted as an
+    # artifact and masked before punctuation, so an entity's own semicolon
+    # never reads as a semicolon the writer chose.
+    entity_refs = ENTITY.findall(prose_text)
+    punct_source = ENTITY.sub("", prose_text)
+
     # En dashes between non-space characters are joins (year ranges "1924–2004",
     # scores "11–1", compound names "A&M–Kingsville"), not rhetorical dashes.
     # Bench evidence (M4/Beemo, Dec 2026): counting them produced 3 human FPs.
-    em_rhetorical = text.count("—")
+    em_rhetorical = punct_source.count("—")
     en_spaced = len(
-        re.findall(r"(?<=\s)–(?=\s)|^–(?=\s)|(?<=\s)–$", text, re.MULTILINE)
+        re.findall(r"(?<=\s)–(?=\s)|^–(?=\s)|(?<=\s)–$", punct_source, re.MULTILINE)
     )
     punct = {
         "em_dash": em_rhetorical + en_spaced,
-        "double_hyphen_dash": len(re.findall(r"(?<![-\w])--(?![-\w])", text)),
-        "semicolon": text.count(";"),
-        "curly_quotes": sum(text.count(c) for c in "\u201c\u201d\u2018\u2019"),
-        "exclamation": text.count("!"),
-        "mid_colons": len(re.findall(r"[a-z]:\s[a-z]", text)),
-        "bold_labels": len(BOLD_LABEL.findall(text)),
-        "emoji": len(EMOJI.findall(text)),
+        "double_hyphen_dash": len(re.findall(r"(?<![-\w])--(?![-\w])", punct_source)),
+        "semicolon": punct_source.count(";"),
+        "curly_quotes": sum(punct_source.count(c) for c in "\u201c\u201d\u2018\u2019"),
+        "exclamation": punct_source.count("!"),
+        "mid_colons": len(re.findall(r"[a-z]:[ \t][a-z]", punct_source)),
+        "bold_labels": len(BOLD_LABEL.findall(punct_source)),
+        "emoji": len(EMOJI.findall(punct_source)),
         "title_case_headings": len(
             re.findall(
-                r"^#{1,6}[ \t]+(?:[A-Z][a-z]+[ \t&]+)+[A-Z][a-z]+", text, re.MULTILINE
+                r"^#{1,6}[ \t]+(?:[A-Z][a-z]+[ \t&]+)+[A-Z][a-z]+",
+                punct_source,
+                re.MULTILINE,
             )
         ),
     }
@@ -564,7 +960,7 @@ def main() -> int:
     def scan(phrases: list[str]) -> dict[str, int]:
         hits: dict[str, int] = {}
         for phrase in phrases:
-            n = count_hits(text, phrase)
+            n = count_hits(prose_text, phrase)
             if n:
                 hits[phrase] = n
         return hits
@@ -590,16 +986,36 @@ def main() -> int:
                 f"lexicon: {total} hit(s) ({rate:.1f}/300w), judged by density: {detail}"
             )
 
-    # Machine artifacts: near-zero false positives, so scan hard.
+    # Long-document recurrence: a phrase that looks lone per 300 words can
+    # still drum in a long text or across a series (issue #1).
+    st["recurrence"] = []
+    if n_words > LONG_DOC_WORDS:
+        for phrase, n in sorted(style_hits.items()):
+            density_1k = 1000 * n / n_words
+            if density_1k > RECURRENCE_PER_1K:
+                st["recurrence"].append(
+                    {"phrase": phrase, "hits": n, "per_1k": round(density_1k, 2)}
+                )
+                warnings.append(
+                    f"recurrence: {phrase!r} x{n} = {density_1k:.1f} per 1k words "
+                    f"({n_words} words total) — long-document repetition; vary or cut"
+                )
+
+    # Machine artifacts: zero-width/bidi/variation selectors are scanned on
+    # the whole file; homoglyph and tracking-link scans run on prose only, and
+    # box-drawing / block-element characters are never counted (issue #2).
+    whole = raw
     artifacts = {
-        "zero_width": len(re.findall(r"[\u200b\u200c\u200d\u2060\ufeff]", text)),
-        "variation_selectors": len(re.findall(r"[\ufe00-\ufe0f]", text)),
-        "bidi_controls": len(re.findall(r"[\u202a-\u202e\u2066-\u2069]", text)),
-        "utm_links": len(re.findall(r"[?&]utm_", text)),
+        "zero_width": len(re.findall(r"[\u200b\u200c\u200d\u2060\ufeff]", whole)),
+        "variation_selectors": len(re.findall(r"[\ufe00-\ufe0f]", whole)),
+        "bidi_controls": len(re.findall(r"[\u202a-\u202e\u2066-\u2069]", whole)),
+        "utm_links": len(re.findall(r"[?&]utm_", prose_text)),
+        "html_entities": len(entity_refs),
         "non_ascii_letters": len(
             re.findall(
-                r"[^\x00-\x7f\u2013\u2014\u2018\u2019\u201c\u201d\u00e9\u00a0-\u00ff…]",
-                text,
+                r"[^\x00-\x7f\u2013\u2014\u2018\u2019\u201c\u201d\u00e9"
+                r"\u00a0-\u00ff\u2500-\u257f\u2580-\u259f…]",
+                prose_text,
             )
         ),
     }
@@ -613,6 +1029,12 @@ def main() -> int:
     if artifacts["utm_links"]:
         warnings.append(
             f"artifact: {artifacts['utm_links']} tracking parameters on links"
+        )
+    if artifacts["html_entities"]:
+        warnings.append(
+            f"artifact: {artifacts['html_entities']} HTML entity reference(s) "
+            "leaked into prose (&apos;, &nbsp;, ...) — decode them; inside "
+            "code or JSX they are valid and stay untouched"
         )
     if artifacts["non_ascii_letters"] > 2:
         warnings.append(
@@ -659,7 +1081,7 @@ def main() -> int:
         "em_dash": per_1k(punct["em_dash"]),
         "semicolon": per_1k(punct["semicolon"]),
         "exclamation": per_1k(punct["exclamation"]),
-        "parentheses": per_1k(text.count("(")),
+        "parentheses": per_1k(punct_source.count("(")),
     }
     if st["punct_rates_1k"]["em_dash"] > 10:
         warnings.append(
@@ -694,6 +1116,13 @@ def main() -> int:
             f"{args.file}: {n_words} words, {len(sents)} sentences "
             f"[{st['encoding']}] [register={args.register}]"
         )
+        if extracted["marker_mode"]:
+            print("  prose markers: on (only <!-- prose:start/end --> regions counted)")
+        if extracted["unfenced_code_lines"]:
+            print(
+                f"  unfenced code: {extracted['unfenced_code_lines']} line(s) "
+                "excluded by heuristic (--fences-only disables)"
+            )
         if st["shape"] == "run":
             print(f"  counts: {counts}")
             print(

@@ -51,6 +51,10 @@ may add stance, contractions, asides, and small human irregularities.
 Unclear? Treat it as factual. Injecting a persona into an API reference is
 worse than leaving a blog a touch stiff.
 
+When in doubt, choose the drier option. Warmth is a register, applied only
+when the genre or a voice sample asks for it, never a default: performed
+warmth is one of the most recognizable model habits.
+
 ## What actually makes text read as machine
 
 Three layers, deepest first. Fix them in this order.
@@ -163,7 +167,9 @@ numbers, names, URLs, versions, and quotes from both texts and lists what
 appeared, vanished, or changed — a net, not a proof; judge each line it
 reports. `--academic` adds the hedge audit: per-term counts for
 may/might/could and kin, and a flag when a hedge became an assertion
-(could → will).
+(could → will). `--claims` adds the claim-class audit — negations, modals,
+approximations, absolutes — and reports every class whose total or word mix
+moved (may → will, an added always).
 
 Every account balances. List what you cut, what you kept, and what you
 flagged; a cut with no entry in the end note is a lost claim. Verify each
@@ -297,6 +303,12 @@ them, that is a new ask and Procedure B starts.
    subordination, no "improvements" of any other kind. A clean text that
    comes back rearranged is a regression, and readers can feel the
    difference even when they can't name it.
+
+   Padding-shape triage decides the edit strategy below the no-touch floor.
+   Heavy padding — puffery-dominant, few checkable claims — gets rebuilt
+   from the extracted facts: cut the padding, write the surviving claims as
+   new sentences. Claim-dense text gets edited in place: its sentences carry
+   load, so only the register and rhythm around them change.
 1. Read the whole input. If it's a reply in a thread, keep the other
    person's framing in view; the reply should answer what they actually
    said, with their context assumed, not re-explained.
@@ -361,6 +373,21 @@ have filled the text with semicolons instead.
 
 *Report-only:* anything you judged and kept on purpose. Say so in one
 line after the text.
+
+On reshapes, run the anti-paraphrase check as part of this audit:
+`scripts/overlap.py SOURCE REWRITE`. If 50% or more of the rewrite's
+6-word runs come from the source, you light-edited — re-derive the
+structure instead of swapping words.
+
+*Code boundaries.* `shape_stats.py` skips fenced and inline code. When code
+is not fenced (plain-text or Google Docs exports), it also skips lines a
+conservative heuristic reads as code: JS/TS statements, JSX tag lines,
+HTML entities in markup, `=>`/`===`/`!==`, balanced-brace code; `--fences-only`
+turns that off. The heuristic errs toward prose but is not a parser: when
+the meter reports excluded lines on a mixed document, check them, and record
+any prose it misread as code under report-only. To override it, wrap prose
+in `<!-- prose:start -->` and `<!-- prose:end -->`; when any marker exists,
+only lines inside marked blocks count.
 
 #### 2. Shape
 
@@ -434,8 +461,15 @@ Open a reference only when its condition comes up:
 | You need register guidance for the text's genre | `references/genres.md` |
 | A detector score is cited or disputed, or you are deciding whether chasing one is worth it | `references/detectors.md` |
 | You need shape counts, the gate's numbers, or the QA score | `scripts/shape_stats.py` |
-| You need a mechanized source-vs-rewrite claim check (optional `--academic` for hedge/citation audit) | `scripts/facts_diff.py` |
+| You are working on a series of documents and need the cross-document lexicon cluster check | `scripts/shape_stats.py --dir DIR` |
+| You need an anti-paraphrase check on a reshape (share of the rewrite's 6-word runs that come from the source) | `scripts/overlap.py` |
+| You need a mechanized source-vs-rewrite claim check (optional `--academic` for hedge/citation audit, `--claims` for the claim-class audit) | `scripts/facts_diff.py` |
 | You need deterministic character cleanup (curly quotes, invisible characters, tracking links) | `scripts/scrub.py` |
+
+Series work: when writing or reshaping a set of documents, run the aggregate
+check (`scripts/shape_stats.py --dir DIR`) for cross-document repetition — a
+phrase that passes per file can still land in a quarter of the files — and
+vary openings, anchors, and paragraph arcs across documents.
 
 ## Honest limits
 
