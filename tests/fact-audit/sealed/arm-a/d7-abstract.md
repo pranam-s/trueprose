@@ -1,0 +1,5 @@
+Later Bedtimes, Lower Scores? Sleep Timing and Exam Performance in First-Year University Students
+
+In a cohort of 1,248 first-year undergraduates at Northmere University in 2025, we tested whether sleep timing predicts performance on exams. We matched wrist-actigraphy sleep records to scores from two timed assessments. Students whose bedtimes were later than 1:30 a.m. averaged 7.4 percentage points below earlier sleepers (p < 0.01), even with total sleep duration held constant. The association was strongest on morning exams, where later sleepers were 2.3 times more likely to fall below the passing threshold. The results are in line with prior work on circadian alignment (Okafor & Lind, 2023) and suggest that "sleep timing matters, not just sleep length." Because the design is observational, causal claims remain limited; unmeasured variables such as study habits may explain part of the pattern. Further study with randomized schedule interventions is warranted.
+
+<!-- Kept on purpose: the source quotation (sole lexicon hit; quoted material). -->

@@ -34,6 +34,7 @@ from pathlib import Path
 FENCE_OPEN = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
 FENCE_CLOSE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})[ \t]*$")
 TOKEN = re.compile(r"[a-z0-9]+(?:['\u2019][a-z0-9]+)*")
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 THRESHOLD = 0.5
 
 
@@ -57,8 +58,9 @@ def strip_fences(text: str) -> str:
 
 
 def tokens(text: str) -> list[str]:
-    """Lowercase word tokens from prose (fenced code skipped)."""
-    return TOKEN.findall(strip_fences(text).lower())
+    """Lowercase word tokens from prose (fenced code and HTML comments skipped)."""
+    cleaned = HTML_COMMENT.sub(" ", strip_fences(text))
+    return TOKEN.findall(cleaned.lower())
 
 
 def ngrams(toks: list[str], n: int) -> list[tuple[str, ...]]:
@@ -66,6 +68,10 @@ def ngrams(toks: list[str], n: int) -> list[tuple[str, ...]]:
 
 
 def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError:
+        pass
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -76,11 +82,6 @@ def main() -> int:
     )
     ap.add_argument("--json", action="store_true", dest="as_json")
     args = ap.parse_args()
-
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except AttributeError:
-        pass
 
     if not 2 <= args.n <= 50:
         print(f"invalid --n {args.n}: expected 2-50", file=sys.stderr)

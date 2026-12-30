@@ -1,5 +1,74 @@
 # Changelog
 
+## 1.1.0 - 2026-12-30
+
+### Added
+
+- `shape_stats.py --model claude|gpt|gemini`: scans the filtered per-family
+  tell list (December 2026 snapshot, 73/92/86 terms embedded in the script)
+  and warns at 2 or more hits per 300 words through its own `model_hits`
+  warning; never a hard failure and never mixed into the style lexicon.
+- `shape_stats.py --target-words N`: reports `target_words` and
+  `length_ratio` against N; a deviation over 25% gets a report-only note.
+- `tests/fact-audit/`: runner, pinned requirements, notes, sealed drafts and
+  rewrites, manifests, and results for the external checker
+  `zwang-devv/humanizer-fact-audit` (commit `b92fc42`). Historical c4
+  corpus: 23 of 23 units kept; sealed set of 8 fresh drafts: 96 of 96 for
+  the trueprose arm and 95 of 96 for the plain-prompt arm. The checker
+  measures retention only. Results ship in `docs/eval.md`.
+
+### Changed
+
+- `shape_stats.py`: JSON `report` dict and printed `report:` lines carry
+  `longest_sentence` and `sentence_skew` (plus the target fields when
+  requested). Report-only: failures, warnings, score, and `--strict` exit
+  code are unchanged.
+- `references/lexicon.md`: per-model snapshot table (December 2026),
+  warning-grade; template frames and paraphrases, cover-letter boilerplate,
+  and crammed fact chains added; tier notes and cross-references fixed.
+- `SKILL.md`: fact gate and reshaping rules revised — claims inside template
+  frames and reported beliefs stay, capability terms in hype lists and quote
+  attribution are protected, absolutes/quantifiers/frequency words stay,
+  transformed contribution verbs and "not just" pivots keep their meaning;
+  measure-first tiering (clean pass, warnings, fail), wording floor with a
+  change review, formal-register routing, discrete-field and parenthetical
+  fact-chain handling, correspondence naming/paragraphing, and academic
+  phrasing notes. Mechanical-scan sentence and routing row for `--model`;
+  metadata version bumped to 1.1.0.
+- `references/genres.md`: cold-email order (sender line before the ask),
+  sender names and paragraphing, stacked closers and cover-letter
+  boilerplate, field-list handling, blog voice note, academic active
+  phrasing; table of contents corrected.
+- `references/detectors.md`: state-court correction for Newby v. Adelphi;
+  StoryScope scope stated as short fiction.
+- `docs/install.md`, `docs/methodology.md`: document `--model` and
+  `--target-words`.
+- Docs corrections: Wave-2 meter (C0 4/6, C1 3/6) and fidelity (14/18;
+  maintainer-reported) counts, Wave-5/7 judge attributions, Wave-6 firsts
+  (5/9), baseline fidelity (5/6), Wave-2 withholding wording; README table
+  aligned with the ballots.
+
+### Fixed
+
+- `scripts/scrub.py`: CommonMark fence handling (a closing fence must match
+  the opening fence's character and be at least as long) so nested or
+  longer-fenced code stays untouched; each `utm_*` URL is reported
+  separately; stdout is reconfigured before argument parsing in all four
+  scripts so `--help` works under ASCII stdout.
+- `scripts/facts_diff.py`, `scripts/overlap.py`: HTML-comment end notes are
+  excluded from analysis and `--claims`/`--academic` count prose only (code
+  spans and fences excluded), consistent with `shape_stats.py`.
+- `scripts/shape_stats.py`: prose-line order fixed for blocks mixing bullets
+  and paragraph lines; `--dir` rejects file-only flags (`--register`,
+  `--strict`, `--band`) instead of ignoring them.
+- `tests/fact-audit/run_fact_audit.py`: manifest paths also resolve against
+  `--root`; version/output parsing guarded; setup hint points to NOTES and
+  `requirements.lock.txt`.
+- `LICENSE`: canonical MIT wording. `NOTICE`: attribution for the per-model
+  tell data (`etodanik/deslop`, MIT).
+- `tests/fact-audit/NOTES.md`: run-environment paths (`repos/` and the
+  fact-audit venv) marked as recreated, not shipped.
+
 ## 1.0.2 - 2026-12-29
 
 ### Fixed

@@ -12,3 +12,8 @@ Calibration and external-validation corpora are public research datasets
 (M4 and Beemo/toloka, plus the public texts listed in
 tests/samples/SOURCES.md). Sample texts are not redistributed in this
 repository; only measured statistics and results ship.
+
+The per-model tell lists embedded in skills/trueprose/scripts/shape_stats.py
+(--model claude|gpt|gemini) and summarized in references/lexicon.md are
+derived from etodanik/deslop (https://github.com/etodanik/deslop), MIT
+License, Copyright (c) 2026 Danny Povolotski.

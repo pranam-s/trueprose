@@ -1,4 +1,4 @@
-# Fidelity audit — c3 rewrites (current final skill version)
+# Fidelity audit — c3 rewrites (earlier candidate; superseded by c4)
 
 Auditor: independent fidelity auditor, 2026-12-02.
 Method: `tests\corpus\claims.md` inventories as ground truth; `facts_diff.py` pre-pass on all six pairs (every reported line hand-adjudicated below); full claim-by-claim hand judgment. Not a style audit.

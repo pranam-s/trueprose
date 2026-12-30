@@ -2,7 +2,7 @@
 
 Contents: assistant-register (§1) · staging/emphasis (§2) · rhythm and
 punctuation (§3) · inflation/authority (§4) · formatting (§5) · residue
-(§6) · wordiness and variation (§7b) · live lexicon December 2026 (§8) ·
+(§6) · wordiness and variation (§7) · live lexicon December 2026 (§8) ·
 measured usage rates · durable vs per-model tells · updating this lexicon ·
 do-not-fix list.
 
@@ -37,6 +37,17 @@ below combined.
 - Knowledge-cutoff disclaimers: "As of my last update", "based on available
   information"
 - Helpfulness performance instead of answer: summary-then-detail-then-summary
+- Leftover hype compounds that survive light editing: "game-changer",
+  "next level", "cutting-edge", "paradigm shift"
+- Formulaic lesson setups: "So what's the lesson?", "Bottom line:", "The
+  takeaway is simple", "Here's the thing"
+- Template frames and their paraphrases: "In today's fast-paced world",
+  "In an increasingly digital age/era/landscape", "Even in a fast-paced
+  world", "In an era where..." — a reworded frame is still the frame;
+  delete it and start with the fact
+- Cover-letter boilerplate: "I would be honored", "I am confident my
+  background fits", "aligns seamlessly with your mission", "I have long
+  admired your cutting-edge research"
 
 ## 2. Staging and emphasis tells
 
@@ -143,7 +154,15 @@ and shows you the differences between environments" — both halves say
 elegant-variation habit: the thesaurus instinct is machine-typical;
 humans repeat the word when the word is right.
 
-## 8. Live lexicon — December 2026 (see §7 note on tiers)
+Crammed fact chains: several discrete fields (case id, date, cause, owner,
+amount) packed into one sentence with parentheses or relative clauses
+("case 4471 (opened 3 May) was closed (by Billing) because..."). A human
+splits them into sentences or a short labeled list, one field per line
+("Find the case details below: case id 4471; opened 3 May"), in the source's
+order: what changed, then why; the reference stays with its first mention.
+Parentheses carry an aside, never data.
+
+## 8. Live lexicon — December 2026
 
 Model-fresh vocabulary habits, most reported since mid-2026 and absent from
 older lists. These age fastest; treat every release of this file as a snapshot.
@@ -163,10 +182,11 @@ older lists. These age fastest; treat every release of this file as a snapshot.
 - Word-of-the-day fixation: one unusual word repeated far beyond natural rate
   in a single document
 
-Classics that still fire (older but still overproduced): delve, robust,
-comprehensive, pivotal, crucial, multifaceted, nuanced, intricate, foster,
-garner, testament, showcase, underscore, interplay, vibrant, meticulous,
-myriad, plethora, realm, leverage (verb), utilize, streamline, align with.
+Classics that still fire for some models (older but still overproduced; the
+per-model data below retires delve and tapestry): robust, comprehensive,
+pivotal, crucial, multifaceted, nuanced, intricate, foster, garner,
+testament, showcase, underscore, interplay, vibrant, meticulous, myriad,
+plethora, realm, leverage (verb), utilize, streamline, align with.
 
 Some entries here are ordinary English in the right context ("root cause" in
 a postmortem, "sanity check" between engineers, "let me know if" in an
@@ -184,7 +204,7 @@ the one zero-tolerance class.
 | em dashes | ~7–10x (chat models; contested solo) |
 | decorative markdown | ~12x |
 | chatbot residue | 94/10k vs 0/10k |
-| "delve into" | ~12x or higher |
+| "delve into" (legacy; see per-model note) | ~12x or higher |
 | copula avoidance | >10% drop in "is/are" |
 | LLM-processed PubMed abstracts | ≥13.5% (2024) |
 | tells as clusters (≥5/300w) | consensus threshold |
@@ -211,6 +231,22 @@ family that wrote the text, or that you are.
   model from human text in that data. Check the family in play before
   treating any of these as a tell, and never chase zero on them.
 
+### Per-model snapshot (December 2026)
+
+Warning-grade only: `shape_stats.py --model claude|gpt|gemini` scans the
+matching row and warns at 2 or more hits per 300 words through its own
+`model_hits` warning. It never fails the gate and is never mixed into the
+style lexicon. Counts are the filtered list embedded in the script: frames
+dropped, multi-word phrases at 10x+ human rate, bare words at 15x+ with
+human rate under 5%, from the latest model in the Graphite corpus. Treat hits
+as prompts to read the sentence again, not as a ban list.
+
+| Model (snapshot) | Tells (top ~20) | Counts |
+|---|---|---|
+| Claude (Opus 5) | rather than, genuinely, practical, genuine, rather than a, quietly, a genuine, is straightforward, the result is, the practical, result is, far more, is genuinely, enormously, a practical, precisely, result is a, matters more, matters more than, that combination | 73 terms (57 phrases, 16 words) |
+| GPT (6 Astra) | rather than, practical, not simply, broader, a practical, distinction, is not simply, not automatically, straightforward, a useful, together these, treating, that distinction, central to, starting point, rather than a, dependable, depends on, manageable, matters because | 92 terms (75 phrases, 17 words) |
+| Gemini (3.1 Pro) | incredibly, massive, furthermore, a highly, a massive, whether you are, deeply, navigating, heavily, ensures that, is incredibly, profound, understanding the, the ultimate, the exact, is highly, furthermore the, heavily on, and highly, ensuring that | 86 terms (71 phrases, 15 words) |
+
 Sources: Graphite "AI Tells" and the per-family tables in etodanik/deslop
 (https://github.com/etodanik/deslop), as reported in the repository's
 research notes.
@@ -231,12 +267,12 @@ This file decays with every model release. Maintainers re-harvest it:
    and in fresh model output; record both ratios, and prune an entry once its
    machine rate falls to human parity. Reputation is not a frequency signal.
 
-Never add a word on anecdote alone; require a frequency signal. Every entry
-carries a tier: **measured** (a rate against a human corpus — the table
-above), **observed** (seen across many samples, no count), **anecdotal**
-(community report only). Anecdotal entries get pruned first. Over-listing
-harms: every unnecessary ban removes a tool a human writer would use, and
-scrubbed-clean text has its own flatness.
+Never add a word on anecdote alone; require a frequency signal. Tiers:
+**measured** (a rate against a human corpus — the table above), **observed**
+(seen across many samples, no count), **anecdotal** (community report only).
+Tag entries when you add or revise them; anecdotal entries get pruned first.
+Over-listing harms: every unnecessary ban removes a tool a human writer
+would use, and scrubbed-clean text has its own flatness.
 
 ## Do-not-fix list
 

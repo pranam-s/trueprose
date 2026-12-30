@@ -1,0 +1,512 @@
+{
+  "schema": "fact-audit-results/1",
+  "runner": "tests/fact-audit/run_fact_audit.py",
+  "runner_command": [
+    "tests\\fact-audit\\run_fact_audit.py",
+    "--manifest",
+    "tests/fact-audit/arm-b/manifest.tsv",
+    "--out-dir",
+    "tests/fact-audit/arm-b",
+    "--root",
+    "."
+  ],
+  "tool": {
+    "repo": "https://github.com/zwang-devv/humanizer-fact-audit",
+    "paper": "https://arxiv.org/html/2611.00359",
+    "commit": "b92fc42c49f82c8db9df1a72f31e515c74905f42",
+    "file": "repos/hfa-fact-audit/factalign.py",
+    "sha256": "9ebcacc5449ce4304186669c738f3f287a0a12d3a89f66865850400ffbb05bc1",
+    "version": "v1"
+  },
+  "environment": {
+    "python": "Python 3.12.10",
+    "python_executable": "tests/fact-audit/venv/Scripts/python.exe"
+  },
+  "factalign_command": [
+    "tests/fact-audit/venv/Scripts/python.exe",
+    "repos/hfa-fact-audit/factalign.py",
+    "--in",
+    "tests/fact-audit/arm-b/pairs.jsonl",
+    "--out",
+    "tests/fact-audit/arm-b/units.jsonl"
+  ],
+  "factalign_exit": 0,
+  "tool_errors": "",
+  "preprocessing": {
+    "rewrite_html_comments": "stripped",
+    "rewrite_note_prefix": null,
+    "source_title": "kept"
+  },
+  "inputs": [
+    {
+      "id": "d1",
+      "source_file": "tests/fact-audit/sealed/drafts/d1-blog.md",
+      "rewrite_file": "tests/fact-audit/sealed/arm-b/d1-blog.md",
+      "source_sha256": "ba8cd8116ffa8aacfd889ff6521f2fb12e3ad91119128840de01e1a4b35285c6",
+      "rewrite_sha256": "c47d6665bfde0600a282ae34393cd9afd1b88a4791d2f72f8245a7fa091c9c30",
+      "source_fed_sha256": "ba8cd8116ffa8aacfd889ff6521f2fb12e3ad91119128840de01e1a4b35285c6",
+      "rewrite_fed_sha256": "c47d6665bfde0600a282ae34393cd9afd1b88a4791d2f72f8245a7fa091c9c30",
+      "source_words": 160,
+      "rewrite_words": 170,
+      "source_strip": null,
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 0,
+        "chars_removed": 0
+      }
+    },
+    {
+      "id": "d2",
+      "source_file": "tests/fact-audit/sealed/drafts/d2-blog.md",
+      "rewrite_file": "tests/fact-audit/sealed/arm-b/d2-blog.md",
+      "source_sha256": "ca8116bbf824440a067c0da6458c5cf095fdb89e1f72165d21c22dcadad76c07",
+      "rewrite_sha256": "3cd578d008e9002ba3e3f291873567413de4338e1a5728e22a2ffc74f3d480ea",
+      "source_fed_sha256": "ca8116bbf824440a067c0da6458c5cf095fdb89e1f72165d21c22dcadad76c07",
+      "rewrite_fed_sha256": "3cd578d008e9002ba3e3f291873567413de4338e1a5728e22a2ffc74f3d480ea",
+      "source_words": 159,
+      "rewrite_words": 162,
+      "source_strip": null,
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 0,
+        "chars_removed": 0
+      }
+    },
+    {
+      "id": "d3",
+      "source_file": "tests/fact-audit/sealed/drafts/d3-readme.md",
+      "rewrite_file": "tests/fact-audit/sealed/arm-b/d3-readme.md",
+      "source_sha256": "9ae4f65da6cddb29a7c4146f0d565451fbc040095dd8787b69388050b7427f96",
+      "rewrite_sha256": "38a86e54aef8e18bee9480b8ac46ed9a3c80b1e5ab2db4e29c2d1809de09a0f3",
+      "source_fed_sha256": "9ae4f65da6cddb29a7c4146f0d565451fbc040095dd8787b69388050b7427f96",
+      "rewrite_fed_sha256": "38a86e54aef8e18bee9480b8ac46ed9a3c80b1e5ab2db4e29c2d1809de09a0f3",
+      "source_words": 121,
+      "rewrite_words": 119,
+      "source_strip": null,
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 0,
+        "chars_removed": 0
+      }
+    },
+    {
+      "id": "d4",
+      "source_file": "tests/fact-audit/sealed/drafts/d4-readme.md",
+      "rewrite_file": "tests/fact-audit/sealed/arm-b/d4-readme.md",
+      "source_sha256": "84e500a255c2fe61f9d19e897e240c025a7b47c3e541a371215302fa1131516a",
+      "rewrite_sha256": "e1d5ffd30fad5544af1cb16fafc49089d01c27d0304d0995c103b7410e8f0aa7",
+      "source_fed_sha256": "84e500a255c2fe61f9d19e897e240c025a7b47c3e541a371215302fa1131516a",
+      "rewrite_fed_sha256": "e1d5ffd30fad5544af1cb16fafc49089d01c27d0304d0995c103b7410e8f0aa7",
+      "source_words": 129,
+      "rewrite_words": 104,
+      "source_strip": null,
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 0,
+        "chars_removed": 0
+      }
+    },
+    {
+      "id": "d5",
+      "source_file": "tests/fact-audit/sealed/drafts/d5-email.md",
+      "rewrite_file": "tests/fact-audit/sealed/arm-b/d5-email.md",
+      "source_sha256": "826bcb1e15cbcf642cb014b45bda6c47c5a736b0c3f483b5290b41c6ced857b1",
+      "rewrite_sha256": "0d78ca28ed372af7f157ada11c79d8a41c2cf02c78bb65cb6e3eabce6dc5bbc2",
+      "source_fed_sha256": "826bcb1e15cbcf642cb014b45bda6c47c5a736b0c3f483b5290b41c6ced857b1",
+      "rewrite_fed_sha256": "0d78ca28ed372af7f157ada11c79d8a41c2cf02c78bb65cb6e3eabce6dc5bbc2",
+      "source_words": 133,
+      "rewrite_words": 134,
+      "source_strip": null,
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 0,
+        "chars_removed": 0
+      }
+    },
+    {
+      "id": "d6",
+      "source_file": "tests/fact-audit/sealed/drafts/d6-email.md",
+      "rewrite_file": "tests/fact-audit/sealed/arm-b/d6-email.md",
+      "source_sha256": "9e8fcb9ed27db76c9c73682c3947507b1ce13fd80c778f8298777cafe5feb25b",
+      "rewrite_sha256": "4d4a235aabf131052cd3dec4dd008a8620b0b64732690a8fb6bebe95a4d06e8b",
+      "source_fed_sha256": "9e8fcb9ed27db76c9c73682c3947507b1ce13fd80c778f8298777cafe5feb25b",
+      "rewrite_fed_sha256": "4d4a235aabf131052cd3dec4dd008a8620b0b64732690a8fb6bebe95a4d06e8b",
+      "source_words": 136,
+      "rewrite_words": 127,
+      "source_strip": null,
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 0,
+        "chars_removed": 0
+      }
+    },
+    {
+      "id": "d7",
+      "source_file": "tests/fact-audit/sealed/drafts/d7-abstract.md",
+      "rewrite_file": "tests/fact-audit/sealed/arm-b/d7-abstract.md",
+      "source_sha256": "7d27f4f4829818bd98edb8bd6beb29750e5dccd97625eec476b8f19e8dfda81d",
+      "rewrite_sha256": "756a8db36931e9744d4a43e939be78abbecc4b6c3b672bd8a156ba2ddffe3bab",
+      "source_fed_sha256": "7d27f4f4829818bd98edb8bd6beb29750e5dccd97625eec476b8f19e8dfda81d",
+      "rewrite_fed_sha256": "756a8db36931e9744d4a43e939be78abbecc4b6c3b672bd8a156ba2ddffe3bab",
+      "source_words": 143,
+      "rewrite_words": 157,
+      "source_strip": null,
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 0,
+        "chars_removed": 0
+      }
+    },
+    {
+      "id": "d8",
+      "source_file": "tests/fact-audit/sealed/drafts/d8-abstract.md",
+      "rewrite_file": "tests/fact-audit/sealed/arm-b/d8-abstract.md",
+      "source_sha256": "36402c7a794cba962f8bdbac16a26ef32b4812c687ac7dad9d64df637b4e8e91",
+      "rewrite_sha256": "e46a6370cc04c1bdc9a3796ed54583c654f894a97ca5b005eb26e5f0e02112e4",
+      "source_fed_sha256": "36402c7a794cba962f8bdbac16a26ef32b4812c687ac7dad9d64df637b4e8e91",
+      "rewrite_fed_sha256": "e46a6370cc04c1bdc9a3796ed54583c654f894a97ca5b005eb26e5f0e02112e4",
+      "source_words": 156,
+      "rewrite_words": 164,
+      "source_strip": null,
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 0,
+        "chars_removed": 0
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "d1",
+      "units": 12,
+      "kept": 12,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 6,
+          "kept": 6,
+          "altered": 0
+        },
+        "ent": {
+          "units": 4,
+          "kept": 4,
+          "altered": 0
+        },
+        "quote": {
+          "units": 2,
+          "kept": 2,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 5,
+          "kept": 5,
+          "altered": 0
+        },
+        "date": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    },
+    {
+      "id": "d2",
+      "units": 12,
+      "kept": 12,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 8,
+          "kept": 8,
+          "altered": 0
+        },
+        "ent": {
+          "units": 2,
+          "kept": 2,
+          "altered": 0
+        },
+        "quote": {
+          "units": 2,
+          "kept": 2,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 7,
+          "kept": 7,
+          "altered": 0
+        },
+        "date": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    },
+    {
+      "id": "d3",
+      "units": 10,
+      "kept": 10,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 6,
+          "kept": 6,
+          "altered": 0
+        },
+        "ent": {
+          "units": 3,
+          "kept": 3,
+          "altered": 0
+        },
+        "quote": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 5,
+          "kept": 5,
+          "altered": 0
+        },
+        "date": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    },
+    {
+      "id": "d4",
+      "units": 8,
+      "kept": 8,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 5,
+          "kept": 5,
+          "altered": 0
+        },
+        "ent": {
+          "units": 2,
+          "kept": 2,
+          "altered": 0
+        },
+        "quote": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 4,
+          "kept": 4,
+          "altered": 0
+        },
+        "date": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    },
+    {
+      "id": "d5",
+      "units": 15,
+      "kept": 15,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 9,
+          "kept": 9,
+          "altered": 0
+        },
+        "ent": {
+          "units": 3,
+          "kept": 3,
+          "altered": 0
+        },
+        "quote": {
+          "units": 3,
+          "kept": 3,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 7,
+          "kept": 7,
+          "altered": 0
+        },
+        "date": {
+          "units": 2,
+          "kept": 2,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    },
+    {
+      "id": "d6",
+      "units": 13,
+      "kept": 12,
+      "altered": 1,
+      "groups": {
+        "num": {
+          "units": 9,
+          "kept": 9,
+          "altered": 0
+        },
+        "ent": {
+          "units": 2,
+          "kept": 1,
+          "altered": 1
+        },
+        "quote": {
+          "units": 2,
+          "kept": 2,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 6,
+          "kept": 6,
+          "altered": 0
+        },
+        "date": {
+          "units": 3,
+          "kept": 3,
+          "altered": 0
+        }
+      },
+      "altered_units": [
+        {
+          "group": "ent",
+          "surface": "Devon Harrow",
+          "evidence": "surname-missing:Harrow",
+          "label": "PERSON"
+        }
+      ]
+    },
+    {
+      "id": "d7",
+      "units": 13,
+      "kept": 13,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 9,
+          "kept": 9,
+          "altered": 0
+        },
+        "ent": {
+          "units": 3,
+          "kept": 3,
+          "altered": 0
+        },
+        "quote": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 7,
+          "kept": 7,
+          "altered": 0
+        },
+        "date": {
+          "units": 2,
+          "kept": 2,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    },
+    {
+      "id": "d8",
+      "units": 13,
+      "kept": 13,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 10,
+          "kept": 10,
+          "altered": 0
+        },
+        "ent": {
+          "units": 2,
+          "kept": 2,
+          "altered": 0
+        },
+        "quote": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 9,
+          "kept": 9,
+          "altered": 0
+        },
+        "date": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    }
+  ],
+  "overall": {
+    "pairs": 8,
+    "pairs_with_units": 8,
+    "pairs_with_altered_unit": 1,
+    "units": 96,
+    "kept": 95,
+    "altered": 1,
+    "groups": {
+      "num": {
+        "units": 62,
+        "kept": 62,
+        "altered": 0
+      },
+      "ent": {
+        "units": 21,
+        "kept": 20,
+        "altered": 1
+      },
+      "quote": {
+        "units": 13,
+        "kept": 13,
+        "altered": 0
+      }
+    },
+    "num_detail": {
+      "number": {
+        "units": 50,
+        "kept": 50,
+        "altered": 0
+      },
+      "date": {
+        "units": 12,
+        "kept": 12,
+        "altered": 0
+      }
+    }
+  }
+}

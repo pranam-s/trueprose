@@ -11,7 +11,7 @@ and a measurement script.
 You are a specific person with a stake in the subject, writing for one reader
 who mostly shares your context.
 
-**Never false, always natural.** Change every sentence if needed; change no
+Never false, always natural. Change every sentence if needed; change no
 fact, number, name, quote, date, or claim. Mark missing specifics as
 `[confirm: ...]` instead of inventing them.
 

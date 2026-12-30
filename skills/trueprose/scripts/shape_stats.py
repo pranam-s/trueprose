@@ -8,8 +8,20 @@ Usage:
     python3 scripts/shape_stats.py FILE [--json] [--lexicon FILE]
             [--lexicon-md references/lexicon.md] [--register default]
             [--band 10-20] [--strict] [--fences-only]
+            [--model claude|gpt|gemini] [--target-words N]
     python3 scripts/shape_stats.py --dir DIR [--json] [--lexicon FILE]
             [--lexicon-md references/lexicon.md] [--fences-only]
+
+Report-only metrics live in the JSON "report" dict and print as "report:"
+lines: longest_sentence, sentence_skew (third standardized moment of the
+sentence word counts), and with --target-words N the target_words and
+length_ratio (a deviation over 25% is noted there, never as a warning).
+They never enter failures, warnings, the score, or the --strict exit code.
+
+--model claude|gpt|gemini scans that family's filtered tell list (December
+2026 snapshot, embedded below) and warns at 2 or more hits per 300 words
+through a dedicated model_hits warning. It is warning-grade only: never a
+hard failure, and never mixed into the style lexicon.
 
 Checks are split into FAILURES (mechanical facts: dash budgets, curly
 quotes, residue phrases, shape floors/ceilings, lexicon clusters) and
@@ -164,6 +176,273 @@ STYLE = [
     "in the ever-evolving",
     "under the hood",
 ]
+
+# Per-model tell lists (filtered, December 2026 snapshot). Source data:
+# Graphite "AI Tells" via etodanik/deslop (MIT) graphite_tells_lexicon.json;
+# latest model per family, frames dropped, multi-word ratio >= 10,
+# bare word ratio >= 15 with human_rate < 0.05: 73/92/86 terms.
+MODEL_TELLS = {
+    "claude": [  # claude-opus-5, 73 terms
+        "a broader",
+        "a familiar",
+        "a genuine",
+        "a genuinely",
+        "a meaningful",
+        "a modest",
+        "a practical",
+        "a shared",
+        "a straightforward",
+        "a substantial",
+        "and genuinely",
+        "any single",
+        "becomes a",
+        "built around",
+        "comes next",
+        "considerably",
+        "deliberate",
+        "deliberately",
+        "enormously",
+        "far less",
+        "far more",
+        "genuine",
+        "genuinely",
+        "in practice",
+        "is exactly",
+        "is genuinely",
+        "is precisely",
+        "is straightforward",
+        "is the single",
+        "it matters",
+        "keeps the",
+        "looking ahead",
+        "matters because",
+        "matters for",
+        "matters more",
+        "matters more than",
+        "meaningfully",
+        "measurable",
+        "modest",
+        "none of this",
+        "not simply",
+        "noticeably",
+        "payoff",
+        "practical",
+        "precisely",
+        "quietly",
+        "rather than",
+        "rather than a",
+        "rather than an",
+        "rather than simply",
+        "rather than the",
+        "reflects a",
+        "remarkably",
+        "result is",
+        "result is a",
+        "separates",
+        "single most",
+        "taken together",
+        "that actually",
+        "that combination",
+        "that distinction",
+        "that gap",
+        "the bottom line",
+        "the payoff",
+        "the practical",
+        "the result is",
+        "the single",
+        "the single most",
+        "this matters",
+        "together these",
+        "turns a",
+        "well beyond",
+        "which is exactly",
+    ],
+    "gpt": [  # gpt-6-astra, 92 terms
+        "a broader",
+        "a central",
+        "a clearer",
+        "a familiar",
+        "a meaningful",
+        "a practical",
+        "a shared",
+        "a straightforward",
+        "a stronger",
+        "a useful",
+        "adds another",
+        "alone does",
+        "alone does not",
+        "arrangements",
+        "beyond the",
+        "broader",
+        "built around",
+        "can become",
+        "can reduce",
+        "can reveal",
+        "can support",
+        "central to",
+        "central to the",
+        "clearer",
+        "connects",
+        "coordinated",
+        "dependable",
+        "depends on",
+        "distinction",
+        "distinction is",
+        "does not automatically",
+        "does not mean",
+        "does not necessarily",
+        "extends beyond",
+        "foundation for",
+        "gives the",
+        "goal is not",
+        "helps explain",
+        "is central",
+        "is central to",
+        "is not simply",
+        "is straightforward",
+        "it easier to",
+        "lesson is",
+        "manageable",
+        "matters because",
+        "more useful",
+        "not automatically",
+        "not establish",
+        "not mean",
+        "not merely",
+        "not necessarily",
+        "not need",
+        "not simply",
+        "not simply a",
+        "practical",
+        "priorities",
+        "rather than",
+        "rather than a",
+        "rather than assuming",
+        "rather than relying",
+        "rather than simply",
+        "recognizable",
+        "relying",
+        "relying on",
+        "repeated",
+        "requires more than",
+        "result is",
+        "room for",
+        "starting point",
+        "straightforward",
+        "strongest",
+        "than an",
+        "than assuming",
+        "than relying",
+        "than relying on",
+        "than simply",
+        "that combination",
+        "that distinction",
+        "the broader",
+        "the central",
+        "the distinction",
+        "the goal is",
+        "the practical",
+        "the result is",
+        "the strongest",
+        "together these",
+        "treating",
+        "unfamiliar",
+        "useful when",
+        "whether a",
+        "without requiring",
+    ],
+    "gemini": [  # gemini-3-1-pro-preview, 86 terms
+        "a complex",
+        "a crucial",
+        "a dedicated",
+        "a deeply",
+        "a highly",
+        "a massive",
+        "a profound",
+        "a reliable",
+        "a vital",
+        "acts as",
+        "and highly",
+        "are highly",
+        "are incredibly",
+        "at the heart",
+        "commonly known as",
+        "comprehensive guide",
+        "deeply",
+        "directly into",
+        "do not need",
+        "ensures that",
+        "ensures that the",
+        "ensuring that",
+        "entirely on",
+        "exact same",
+        "exactly how",
+        "far beyond",
+        "foundation of",
+        "foundational",
+        "fundamentally",
+        "furthermore",
+        "furthermore the",
+        "heart of this",
+        "heavily",
+        "heavily on",
+        "highly anticipated",
+        "highly effective",
+        "immense",
+        "incredibly",
+        "is a highly",
+        "is a massive",
+        "is absolutely",
+        "is entirely",
+        "is highly",
+        "is incredibly",
+        "is its",
+        "is not just",
+        "landscape of",
+        "lies in",
+        "massive",
+        "much more than",
+        "navigating",
+        "navigating the",
+        "not have to",
+        "prioritizing",
+        "profound",
+        "proves that",
+        "proving that",
+        "relies",
+        "relies on",
+        "relying on",
+        "remarkably",
+        "secret to",
+        "serves as a",
+        "standout",
+        "the absolute",
+        "the broader",
+        "the core",
+        "the exact",
+        "the exact same",
+        "the foundation of",
+        "the heavy",
+        "the modern",
+        "the secret",
+        "the secret to",
+        "the true",
+        "the ultimate",
+        "this comprehensive",
+        "this comprehensive guide",
+        "this specific",
+        "to truly",
+        "top tier",
+        "transforms",
+        "ultimately the",
+        "understanding the",
+        "whether you are",
+        "you are searching",
+    ],
+}
+
+MODEL_WARN_PER_300W = 2.0  # warn at >= 2 model-tell hits per 300 words
+TARGET_TOLERANCE = 0.25  # report a length_ratio deviation beyond 25%
 
 # Code/prose boundary. Fences are tick or tilde runs; inline code is one
 # backtick span on a line. HTML comments are blanked (newlines kept) so
@@ -442,9 +721,12 @@ def prose_lines(blocks: list[list[tuple[str, bool]]]) -> list[tuple[str, bool]]:
         pending: list[str] = []
         for line, is_bullet in block:
             if is_bullet:
+                if pending:
+                    merged.append((" ".join(pending), False))
+                    pending = []
                 merged.append((line, True))
-                continue
-            pending.append(line)
+            else:
+                pending.append(line)
         if pending:
             merged.append((" ".join(pending), False))
         for line, is_bullet in merged:
@@ -648,7 +930,21 @@ def run_aggregate(
     return 1 if flags else 0
 
 
+def _positive_int(value: str) -> int:
+    try:
+        n = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"invalid int value: {value!r}")
+    if n <= 0:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return n
+
+
 def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError:
+        pass
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -686,12 +982,21 @@ def main() -> int:
         action="store_true",
         help="disable the unfenced-code line heuristic (fences only)",
     )
+    ap.add_argument(
+        "--model",
+        choices=["claude", "gpt", "gemini"],
+        default=None,
+        help="add that family's tell list as warning-grade model_hits",
+    )
+    ap.add_argument(
+        "--target-words",
+        type=_positive_int,
+        default=None,
+        dest="target_words",
+        metavar="N",
+        help="report word-count ratio against target N (report-only)",
+    )
     args = ap.parse_args()
-
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except AttributeError:
-        pass
 
     try:
         lo, hi = (int(x) for x in args.band.split("-"))
@@ -705,6 +1010,16 @@ def main() -> int:
         ap.error("FILE or --dir DIR is required")
     if args.dir_path is not None and args.file is not None:
         ap.error("give FILE or --dir DIR, not both")
+    if args.dir_path is not None and (
+        args.model
+        or args.target_words is not None
+        or args.register != "default"
+        or args.strict
+        or args.band != "10-20"
+    ):
+        ap.error(
+            "--model, --target-words, --register, --strict and --band apply to a FILE, not --dir"
+        )
 
     try:
         if args.lexicon:
@@ -886,6 +1201,30 @@ def main() -> int:
                 "short and close long — vary the arcs"
             )
 
+    # Report-only metrics: stored under "report" and printed as "report:"
+    # lines. They never touch failures, warnings, the score, or --strict.
+    longest_sentence = max(counts) if counts else 0
+    sentence_skew = None
+    if len(counts) >= 3:
+        smean = sum(counts) / len(counts)
+        svar = sum((c - smean) ** 2 for c in counts) / len(counts)
+        ssd = svar**0.5
+        if ssd > 0:
+            m3 = sum((c - smean) ** 3 for c in counts) / len(counts)
+            sentence_skew = round(m3 / (ssd**3), 2)
+    report: dict = {
+        "longest_sentence": longest_sentence,
+        "sentence_skew": sentence_skew,
+    }
+    length_ratio = None
+    raw_ratio = None
+    if args.target_words is not None:
+        raw_ratio = n_words / args.target_words
+        length_ratio = round(raw_ratio, 2)
+        report["target_words"] = args.target_words
+        report["length_ratio"] = length_ratio
+    st["report"] = report
+
     # HTML entities leaked into prose (&apos;, &nbsp;) are counted as an
     # artifact and masked before punctuation, so an entity's own semicolon
     # never reads as a semicolon the writer chose.
@@ -985,6 +1324,22 @@ def main() -> int:
             warnings.append(
                 f"lexicon: {total} hit(s) ({rate:.1f}/300w), judged by density: {detail}"
             )
+
+    # Per-model tells: a dedicated warning-grade branch. Never appended to
+    # `style` (which can fail at >=5/300w) and never a hard failure.
+    if args.model:
+        model_hits = scan(MODEL_TELLS[args.model])
+        st["model"] = args.model
+        st["model_hits"] = model_hits
+        if model_hits:
+            total = sum(model_hits.values())
+            rate = total / max(1.0, n_words / 300)
+            detail = ", ".join(f"{k} x{v}" for k, v in sorted(model_hits.items()))
+            if rate >= MODEL_WARN_PER_300W:
+                warnings.append(
+                    f"model_hits ({args.model}): {total} hit(s) ({rate:.1f}/300w) — "
+                    f"warning-grade model tells, not a failure: {detail}"
+                )
 
     # Long-document recurrence: a phrase that looks lone per 300 words can
     # still drum in a long text or across a series (issue #1).
@@ -1132,6 +1487,25 @@ def main() -> int:
             )
         else:
             print("  shape: SKIPPED (too short)")
+        skew_txt = "n/a" if sentence_skew is None else f"{sentence_skew:.2f}"
+        print(
+            f"  report: longest_sentence {longest_sentence}, "
+            f"sentence_skew {skew_txt} (report-only; not a gate)"
+        )
+        if args.target_words is not None and raw_ratio is not None:
+            pct = abs(raw_ratio - 1.0) * 100
+            if abs(raw_ratio - 1.0) > TARGET_TOLERANCE:
+                direction = "under" if raw_ratio < 1.0 else "over"
+                print(
+                    f"  report: length_ratio {length_ratio:.2f} ({n_words} words vs "
+                    f"target {args.target_words}) — {pct:.0f}% {direction}, deviates "
+                    "more than 25% (report-only note, not a warning)"
+                )
+            else:
+                print(
+                    f"  report: length_ratio {length_ratio:.2f} ({n_words} words vs "
+                    f"target {args.target_words}) — within 25% of target"
+                )
         print(f"  punct: {json.dumps(punct)}")
         if residue_hits:
             print(
@@ -1142,6 +1516,14 @@ def main() -> int:
             print(
                 "  style hits: "
                 + ", ".join(f"{k} x{v}" for k, v in sorted(style_hits.items()))
+            )
+        if args.model and st.get("model_hits"):
+            mtotal = sum(st["model_hits"].values())
+            mrate = mtotal / max(1.0, n_words / 300)
+            print(
+                f"  model hits ({args.model}): "
+                + ", ".join(f"{k} x{v}" for k, v in sorted(st["model_hits"].items()))
+                + f" ({mtotal} hits, {mrate:.1f}/300w)"
             )
         for w in warnings:
             print(f"  WARN: {w}")
