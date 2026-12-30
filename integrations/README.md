@@ -49,6 +49,5 @@ description: Writes or humanizes English text so it reads naturally human. Use f
 
 Codex users: skills load from `.agents/skills/` with no extra config.
 Rule of thumb for new or unknown harnesses: if it reads SKILL.md,
-install the folder; if it only takes rules text, paste `rules-fallback.md`;
-if it spawns subagents, wrap the body in its frontmatter format. The body
-text is the portable part; frontmatter never is.
+install the folder. If it only takes rules text, paste `rules-fallback.md`.
+If it spawns subagents, wrap the body in its frontmatter format.

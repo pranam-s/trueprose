@@ -71,6 +71,15 @@ when shape checks are skipped. It summarizes the counts for dashboards;
 PASS/FAIL stays the verdict, and the number is a QA indicator, not a
 detector.
 
+**Report-only and per-model signals.** `shape_stats.py` prints longest
+sentence, sentence-length skew, and an optional `--target-words N` ratio in
+a separate report block. Report items never enter warnings, the score, or
+the strict exit code; a target deviation over 25% is flagged there as a
+note, not a gate. When the source model is known, `--model claude|gpt|gemini`
+scans that family's dated tell snapshot, warns at two or more hits per 300
+words, and keeps the result separate from the style lexicon and from hard
+failures.
+
 ## A note on self-measurement
 
 Running `scripts/shape_stats.py` on this repository's own docs will flag

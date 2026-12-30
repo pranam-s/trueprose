@@ -77,6 +77,13 @@ CITATION_ETAL = re.compile(r"\b[A-Z][A-Za-z'\u2019.-]+\s+et\s+al\.")
 ARXIV = re.compile(r"(?i)\barxiv:\s*\d{4}\.\d{4,5}(?:v\d+)?")
 DOI = re.compile(r"\b10\.\d{4,9}/[-._;()/:A-Za-z0-9]+")
 DOI_ORG_URL = re.compile(r"(?i)^https?://(?:dx\.)?doi\.org/")
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
+
+
+def strip_comments(text: str) -> str:
+    """Blank HTML comments (end notes, report-only blocks) before analysis."""
+    return HTML_COMMENT.sub(" ", text)
+
 
 # Academic hedging. Counted as occurrences, not as set members; the point is
 # a change in epistemic strength between source and rewrite.
@@ -326,6 +333,10 @@ def academic_diff(src: str, rew: str) -> dict:
 
 
 def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError:
+        pass
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -346,17 +357,18 @@ def main() -> int:
     args = ap.parse_args()
 
     try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except AttributeError:
-        pass
-    try:
-        src = args.source.read_text(encoding="utf-8", errors="replace")
-        rew = args.rewrite.read_text(encoding="utf-8", errors="replace")
+        src = strip_comments(args.source.read_text(encoding="utf-8", errors="replace"))
+        rew = strip_comments(args.rewrite.read_text(encoding="utf-8", errors="replace"))
     except OSError as e:
         print(f"cannot read input: {e}", file=sys.stderr)
         return 2
 
     src_t, rew_t = extract(src), extract(rew)
+
+    def prose_only(text: str) -> str:
+        return INLINE_CODE.sub(" ", FENCE_BLOCK.sub(" ", text))
+
+    src_body, rew_body = prose_only(src), prose_only(rew)
     report: dict[str, dict[str, list[str]]] = {}
     issues = 0
     for label in src_t:
@@ -366,10 +378,10 @@ def main() -> int:
             report[label] = {"lost": lost, "added": added}
             issues += len(lost) + len(added)
 
-    academic = academic_diff(src, rew) if args.academic else None
+    academic = academic_diff(src_body, rew_body) if args.academic else None
     if academic:
         issues += len(academic["deltas"]) + len(academic["strengthened"])
-    claims = claim_diff(src, rew) if args.claims else None
+    claims = claim_diff(src_body, rew_body) if args.claims else None
     if claims:
         issues += len(claims["deltas"])
 

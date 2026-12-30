@@ -15,7 +15,8 @@ Fixes, and nothing else:
   - a leading BOM removed
 
 Fenced code blocks and inline code spans are preserved verbatim. Dashes are
-not touched: dash style is a writing choice, not character corruption.
+not touched: dash style is a writing choice, not character corruption. Curly
+quotes are converted unconditionally; if they are house style, skip --write.
 
 Usage:
     python3 scripts/scrub.py FILE [--write] [--json]
@@ -46,9 +47,29 @@ QUOTES = {
     "\u201b": "'",
 }
 
-FENCE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
+FENCE_OPEN = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
+FENCE_CLOSE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})[ \t]*$")
 INLINE = re.compile(r"(?<!`)(`+)(?!`)([^\n]+?)(?<!`)\1(?!`)")
 URL = re.compile(r"https?://[^\s<>\"')\]]+")
+
+
+def _fence_step(
+    line: str, in_fence: bool, fence_char: str, fence_len: int
+) -> tuple[bool, str, int, bool]:
+    """Advance Markdown fence state for one line (CommonMark length rules)."""
+    line = line.rstrip("\r\n")
+    if not in_fence:
+        m = FENCE_OPEN.match(line)
+        if m:
+            tok = m.group(1)
+            return True, tok[0], len(tok), True
+        return False, "", 0, False
+    m = FENCE_CLOSE.match(line)
+    if m:
+        tok = m.group(1)
+        if tok[0] == fence_char and len(tok) >= fence_len:
+            return False, "", 0, True
+    return True, fence_char, fence_len, False
 
 
 def decode(path: Path) -> tuple[str, str, bool]:
@@ -75,7 +96,7 @@ def strip_utm(url: str) -> tuple[str, int]:
         query, _, fragment = query.partition("#")
     parts = query.split("&")
     kept = [p for p in parts if p and not p.lower().startswith("utm_")]
-    removed = len(parts) - len(kept)
+    removed = sum(1 for p in parts if p and p.lower().startswith("utm_"))
     if not removed:
         return url, 0
     new = base
@@ -144,6 +165,10 @@ def scrub_line(line: str, line_no: int, add) -> str:
 
 
 def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError:
+        pass
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -155,20 +180,16 @@ def main() -> int:
     args = ap.parse_args()
 
     try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except AttributeError:
-        pass
-    try:
         text, encoding_used, had_bom = decode(args.file)
     except OSError as e:
         print(f"cannot read {args.file}: {e}", file=sys.stderr)
         return 2
 
     changes: list[dict] = []
-    index: dict[tuple[int, str], dict] = {}
+    index: dict[tuple[int, str, str], dict] = {}
 
     def add(line_no: int, kind: str, count: int, before: str, after: str) -> None:
-        key = (line_no, kind)
+        key = (line_no, kind, before if kind == "url_tracking" else "")
         if key in index:
             index[key]["count"] += count
         else:
@@ -185,20 +206,12 @@ def main() -> int:
         add(1, "bom", 1, "U+FEFF", "")
 
     out: list[str] = []
-    in_fence = False
-    fence_char = ""
+    in_fence, fence_char, fence_len = False, "", 0
     for line_no, line in enumerate(text.splitlines(keepends=True), 1):
-        m = FENCE.match(line)
-        if m:
-            char = m.group(1)[0]
-            if in_fence and char == fence_char:
-                in_fence = False
-            elif not in_fence:
-                in_fence = True
-                fence_char = char
-            out.append(line)
-            continue
-        if in_fence:
+        in_fence, fence_char, fence_len, is_fence = _fence_step(
+            line, in_fence, fence_char, fence_len
+        )
+        if is_fence or in_fence:
             out.append(line)
             continue
         out.append(scrub_line(line, line_no, add))

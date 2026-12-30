@@ -1,0 +1,11 @@
+# Fact-audit pairs for the historical c4 corpus (id<TAB>source<TAB>rewrite).
+# Paths are relative to the repository root. Sources open with a "# Draft N - ..."
+# file label and c4 rewrites close with a plain-text "Unsupported claims removed:"
+# end note (not an HTML comment); the run strips both with --strip-source-title
+# and --strip-note-prefix so only draft text vs rewrite body is fed to the checker.
+c4-draft-1	tests/corpus/draft-1-readme.md	tests/rewrites/c4/c4-draft-1.md
+c4-draft-2	tests/corpus/draft-2-email.md	tests/rewrites/c4/c4-draft-2.md
+c4-draft-3	tests/corpus/draft-3-release-notes.md	tests/rewrites/c4/c4-draft-3.md
+c4-draft-4	tests/corpus/draft-4-blog.md	tests/rewrites/c4/c4-draft-4.md
+c4-draft-5	tests/corpus/draft-5-docs.md	tests/rewrites/c4/c4-draft-5.md
+c4-draft-6	tests/corpus/draft-6-update.md	tests/rewrites/c4/c4-draft-6.md

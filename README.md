@@ -98,26 +98,33 @@ candidates, 6 genres; protocol and artifacts in `docs/eval.md`):
 | Condition | Blind 1st places (6 drafts, 3 judges each; 18 ballots) | Meter pass (shipped outputs) | Claim fidelity |
 |---|---|---|---|
 | **trueprose (release build)** | **9 / 18** | 6 / 6 | **6/6 clean** (final build audited clean; the audit of an earlier build drove the release fixes) |
-| popular humanizer skill | 5 / 18 | 2 / 6 | 5/6 (one invented mechanism) |
-| no-skill baseline | 4 / 18 | 3 / 6 | 4/6 (two hedge strengthenings) |
+| popular humanizer skill | 5 / 18 | 3 / 6 | 5/6 (maintainer-reported; one invented mechanism) |
+| no-skill baseline | 4 / 18 | 4 / 6 | 5/6 (maintainer-reported; one hedge flip) |
 
 Six drafts, three judges; ballots ship in `tests/eval/judges/`. Wave-2 (earlier build, shipped ballots):
-trueprose 14/18 firsts, seed 3, baseline 1; fidelity 4/6. The earlier
+trueprose 14/18 firsts, seed 3, baseline 1; fidelity 4/6 (maintainer-reported,
+hand-checked against `tests/corpus/claims.md`; the c3 and c4 audit reports ship
+in `tests/eval/`). The earlier
 build won more ballots by rewriting aggressively and also mutated claims;
 the final build holds fidelity absolutely. Per-draft in the final waves:
 trueprose leads on email, blog and Slack ballots, while the baseline took the release-notes drafts; the seed skill
-wins README and docs ballots on some judges because on fact-thin sources
-it invents confident, domain-plausible detail (a "generates migrations
-from the diff" mechanism the source never claims), and model judges
-reward confident specificity even when fabricated. Our fact gate forbids
-that by design. See `docs/eval.md`, "Why 9 and not 14", for the full
-analysis.
+takes README and docs ballots on some judges. On fact-thin sources it
+invents confident, domain-plausible detail (a "generates migrations from
+the diff" mechanism the source never claims), and model judges reward
+confident specificity even when fabricated — one who flagged the invented
+capability as a fact risk still ranked the seed first for style. Our fact
+gate forbids that by design. See `docs/eval.md`, "Why 9 and not 14", for
+the full analysis.
 
+- External fact-audit (pinned December checker, `tests/fact-audit/`): **96 of
+  96** claim units kept on an 8-draft sealed set (95 of 96 for the
+  plain-prompt baseline; **23 of 23** on the corpus pairs).
 - Voice mode: **4/5** same-author plausibility vs **2/5** without the
   sample (blind judge, real human blogger as target).
 - Meter false-positive rate on shipped human-side entries from public
-  research corpora: **8.7%** (4 of 46; calibration samples are documented
-  in `tests/samples/meter-results.md`, texts withheld).
+  research corpora: **8.7%** (4 of 46; per-file results in
+  `tests/bench/meter-results.json`; calibration-sample provenance in
+  `tests/samples/meter-results.md`, texts withheld).
 - Benchmark replication (third-party harness, verbatim prompt and judge
   rubric): facts **9/9**, AI-tell count 1→0, em-dashes 6→0, reads_human
   **4/5** and **3/5** across the two English test texts (judge

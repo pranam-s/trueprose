@@ -50,6 +50,10 @@ Windows use real copies (harnesses differ on symlink support).
   off; `<!-- prose:start -->` / `<!-- prose:end -->` marks prose explicitly).
   For a series, `shape_stats.py --dir DIR` aggregates lexicon hits across
   every .md/.txt file in the folder and flags cross-document repetition.
+  `--model claude|gpt|gemini` adds the family's tell list as warning-grade
+  hits, and `--target-words N` reports the length ratio against N. Longest
+  sentence, skew, and target deviation are report-only: they never change
+  warnings, the score, or the strict exit code.
 - **Claim and paraphrase checks** (optional): `scripts/facts_diff.py SOURCE
   REWRITE` lists changed numbers, names, quotes, and citations; add
   `--academic` for hedge counts and `--claims` for negations, modals,

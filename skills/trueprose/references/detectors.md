@@ -17,7 +17,7 @@ snapshot; vendor documentation moves under it monthly.
    AI/mixed/human).
 2. **Discourse structure.** The newest and most durable signal family: lesson-
    stating, tidy arcs, unbroken causal chains, theme restatement. StoryScope
-   (Russell et al. 2026) classified 61,608 texts from five models and humans
+   (Russell et al. 2026) classified 61,608 short stories from five models and humans
    using structure alone at 93.2% F1, and professional span-level rewriting
    (a surface humanizer) moved detection just 1.6 points. This is why
    register-and-structure rewrites beat word-level tools on style.
@@ -164,7 +164,7 @@ the skill's fact gate and two-cycle limit exist to enforce.
   rate on non-native TOEFL essays across seven detectors (Stanford, 2023);
   9 of 30 detectors misclassified every human essay in a 2026 study; Turnitin
   measured 15% FPR in the Working Educators study's external sample, against
-  Turnitin's claimed <1%; a student won a federal case (Newby v.
+  Turnitin's claimed <1%; a student won a state-court case (Newby v.
   Adelphi, Jan 2026) after a 100% false accusation. Detectors agree on only
   ~8.3% of humanized outputs; mixed human/AI text is an unsolved regime.
 - Consequence: never treat a detector score as proof of anything about a

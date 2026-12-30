@@ -1,7 +1,24 @@
 # Evaluation
 
-Results below are from the December 2, 2026 blind wave. Protocol first, so
+Results below are from the December 2026 evaluations. Protocol first, so
 anyone can reproduce it.
+
+## External fact-audit (December 2026)
+
+We ran a published fact checker, `zwang-devv/humanizer-fact-audit` (commit
+`b92fc42`), on our own rewrite pairs. It extracts numbers and dates, person
+and organization names, and quoted spans of three or more words from the
+source, then reports how many survive in the rewrite.
+
+| Pair set | Units | Kept | Altered |
+|---|---|---|---|
+| Six corpus pairs (source vs final-build rewrites) | 23 | 23 | 0 |
+| Sealed set, trueprose arm (8 fresh drafts) | 96 | 96 | 0 |
+| Sealed set, plain-prompt arm | 96 | 95 | 1 |
+
+The checker measures retention only; it cannot see added or invented claims,
+which the corpus fidelity audits cover. Environment, commands, sealed pairs,
+and raw results ship in `tests/fact-audit/`.
 
 ## Why blind judging is primary
 
@@ -14,9 +31,10 @@ signal only, reported with that caveat.
 
 ## Protocol
 
-Six AI-typical drafts across genres (README, cold email, release
-   notes, blog intro, docs page, project update), generated fresh, each with
-   a claim inventory (the fact gate's S/K/G list) recorded before rewriting.
+1. **Drafts.** Six AI-typical drafts across genres (README, cold email,
+   release notes, blog intro, docs page, project update), generated fresh,
+   each with a claim inventory (the fact gate's S/K/G list) recorded before
+   rewriting.
 2. **Conditions.** The same drafts go to fresh agents with no shared context:
    - **C0 baseline**: "rewrite this so it sounds human" (no skill)
    - **C1 seed**: the blader/humanizer skill, alone
@@ -94,14 +112,17 @@ closest ("did you actually rewrite this?").
 **Meter (false-positive regression + treatment):** the meter passes the 14 calibration samples on the fixed build
 (maintainer-reported; per-sample record withheld, historical table in
 `tests/samples/meter-results.md`). On the corpus: C2 passes 6/6 (four with
-judgment warnings), C0 fails 3/6, C1 fails 4/6, matching the published
-finding that surface-only humanizers leave or worsen statistical shape.
+judgment warnings), C0 passes 4/6, C1 3/6, matching the published finding
+that surface-only humanizers leave or worsen statistical shape.
 
-**Fidelity (claim audit against recorded inventories):** 13/18 clean
-across the three scored conditions (C0, C1, C2). C2: 4/6, two minor failures (an invented
-"for a while"; a team/I attribution shift), both now covered by explicit
-gate guidance added in the release. Every figure stayed attached to its noun
-across the scored files; no negation flips except one C0 hedge violation
+**Fidelity (claim audit against recorded inventories):** 14/18 clean
+across the three scored conditions (C0 5/6, C1 5/6, C2 4/6); these Wave-2
+figures are maintainer-reported (hand-checked against
+`tests/corpus/claims.md`; no separate Wave-2 audit report ships). C2's two
+failures are minor (an invented "for a while"; a team/I attribution shift),
+both now covered by explicit gate guidance added in the release. Every
+figure stayed attached to its noun across the scored files; no negation
+flips except one C0 hedge violation
 ("could save up to 15 hours" → "teams save up to 15 hours", asserted as
 fact). Voice mode (C2V) had the weakest claim adherence on fresh writes,
 which is why Procedure A now reconciles user-supplied facts like source
@@ -171,13 +192,16 @@ judges, fresh anonymization:
 | 6 Slack | trueprose | trueprose | trueprose |
 
 **Firsts: trueprose 9/18, seed 5/18, baseline 4/18.** No candidate
-degraded below its original in any ballot. All three judges
-independently flagged the seed's factual mutations (invented migration
-generation; a hardened hedge), the exact classes this release's gate
-was rebuilt to prevent, verified clean in the wave-4 fidelity audit.
+degraded below its original in any ballot. Two of the three judges (J1,
+J2) flagged the seed's factual mutations: an invented "generates
+migrations from the diff" mechanism in draft 1, and a hardened hedge in
+draft 2 ("could potentially save" → "save up to 15 hours"); J3, who
+ranked the seed first on draft 1, did not flag either. These are the
+exact classes this release's gate was rebuilt to prevent, verified clean
+in the wave-4 fidelity audit.
 
 Known residual weakness: draft-1's rewrite compresses with one
-doubled-clause tell, flagged by two judges. Judge variance is ±1 per
+doubled-clause tell, flagged by all three judges. Judge variance is ±1 per
 ballot (the byte-identical story scored 3, 4, and 5 across judge
 instances in the benchmark replication, identical content, different
 judge draws).
@@ -187,25 +211,26 @@ judge draws).
 The three drafts trueprose lost (README, release notes, docs) were
 re-run after targeted gate fixes (anti-thinning rule; redundant-
 restatement tell added to the lexicon; formal-register sharpening).
-Wave 6, with a fresh writer and three fresh blind judges: trueprose
-took both the README and the release notes on every ballot — **7/9
-firsts across the three**, with one real defect (end notes written as
-plain text instead of HTML comments; fixed mechanically and the output
-contract updated).
+Wave 6, with a fresh writer and three fresh blind judges: trueprose took
+the README on every ballot and the release notes on two of three, for
+**5/9 firsts across the three** (README 3, release notes 2, docs 0), with
+one real defect (end notes written as plain text instead of HTML comments;
+fixed mechanically and the output contract updated).
 
 Wave 7 re-ranked the post-fix build with two further gate refinements
 (connector licensing for folded sentences; hedge-modal preservation):
 **seed 6/9 firsts, trueprose 2/9, baseline 1/9.** The decisive finding:
 on fact-thin sources the seed skill invents confident, domain-plausible
-detail — an unclaimed "generates migrations from the diff" mechanism, a
-hardened "teams save up to 15 hours" hedge — and one judge explicitly
-praised the invented mechanism as why a rewrite "reads like a dev
-writing fast." Model judges reward confident specificity even when it
-is fabricated. This skill's fact gate forbids that by design, so on
-thin sources its output is accurate but sparser. Two trueprose
-artifacts were real and fixed: an awkward hedge rewording ("can eat
-serious productivity") and a title-case scanner false positive across
-newlines.
+detail — an unclaimed "generates migrations from the diff" mechanism —
+and it still reads well: one judge called the seed's rewrite "like a dev
+writing a README fast," and another who explicitly flagged the invented
+capability as a fact risk still ranked it first, "like an engineer with
+20 minutes before standup." Model judges reward confident specificity
+even when it is fabricated. This skill's fact gate forbids that by
+design, so on thin sources its output is accurate but sparser. Two
+trueprose artifacts were real and fixed: an awkward hedge rewording
+("can eat serious productivity") and a title-case scanner false positive
+across newlines.
 
 ## Why 9 and not 14 (final build vs the earlier iteration)
 
@@ -215,15 +240,17 @@ judges exposed:
 
 1. **Over-stripping.** The strict fact gate removes all puffery-class
    material, and on two drafts that removed so much that what remained
-   read thin (draft-1 at 54% of input, draft-3 at ~40%). Two judges
+   read thin (whitespace-split word counts: draft-1's body is 45 words
+   against 163 in the source, 28%; draft-3's is 58 against 189, 31%; with
+   the end notes, 50% and 60%). Two judges
    ranked the *baseline's* richer (if sloppier) versions above ours on
    those drafts. Cutting puffery is correct; leaving a stub behind is
    not. Fix applied: when heavy cutting leaves a section stub-like, the
    remaining claims get rebuilt into fuller flowing sentences instead.
 2. **A tell our lexicon lacked: redundant restatement.** "It diffs your
    schemas and shows you the differences between environments" says the
-   same thing twice in one clause — flagged by two judges. Now in the
-   lexicon.
+   same thing twice in one clause — flagged by all three judges. Now in
+   the lexicon.
 3. **Judge-pool variance.** Ballots move ±1 between judge draws: the
    byte-identical story scored 3, 4, and 5 across three judge instances,
    and the baseline took first on two drafts from one judge while
@@ -282,9 +309,11 @@ Any harness that installs the skill can run the protocol: generate or reuse
 drafts, run each condition with a fresh agent, double-blind the pairs, and
 score with the meter and facts_diff. Report faithfully, including
 unfavorable results. The shipped artifacts of this wave (drafts, condition rewrites, judge
-reports, and fidelity audits) are in the repository under `tests/` for
-independent verification. Withheld: the anonymized W5-W7 candidate sets
-and mapping keys, W6/W7 rewrites, selfeval judge verdict files, and the
-calibration sample texts (third-party). Wave 5 first-place totals above
-were recounted from the shipped ballots against the shipped candidate
-texts; W6/W7 totals are maintainer-reported.
+reports, and the c3/c4 fidelity audits) are in the repository under
+`tests/` for independent verification. Withheld: the anonymized Wave-2 and
+W5-W7 letter sets and mapping keys (the Wave 2 candidates ship as `c0/`,
+`c1/`, `c2/`; the Wave 5 candidates as `c0/`, `c1/`, `c4/`; W6/W7 rewrites
+are withheld), selfeval judge verdict files, and the calibration sample
+texts (third-party). Wave 5 first-place
+totals above were recounted from the shipped ballots against the shipped
+Wave 5 candidate texts; W6/W7 totals are maintainer-reported.

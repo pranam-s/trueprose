@@ -1,8 +1,8 @@
 # Genre calibration
 
-Contents: README · documentation · email · blog · release notes · commits
-and PRs · Slack · incident postmortems · cross-genre anchors · academic
-papers · fiction and poetry.
+Contents: README · documentation · email · incident postmortems · blog ·
+release notes · commits and PRs · Slack · cross-genre anchors · academic
+papers · fiction and poetry · fiction: structural de-AI mode.
 
 The Gate and Principles are constant across genres; what changes is register,
 structure appetite, and where anchors come from. Pick the nearest genre and
@@ -41,8 +41,10 @@ adjust; hybrids are normal (a project update is half email, half release notes).
 
 ## Email
 
-- The ask or the news in sentence one or two. Recipients decide in the first
-  screen whether to keep reading; human writers know this.
+- The ask or the news in sentence one or two. In a cold email, one short
+  line identifying the sender and why you are writing comes before the ask;
+  don't open with a long question. Recipients decide in the first screen
+  whether to keep reading; human writers know this.
 - Short paragraphs, 1–3 sentences. Plain closings. No "I hope this email finds
   you well", no template courtesies stacked at both ends.
 - Anchors: dates, amounts, names, meeting times. Vagueness about logistics
@@ -51,11 +53,22 @@ adjust; hybrids are normal (a project update is half email, half release notes).
   to a colleague, but neither gets sales vocabulary ("thrilled to connect!").
 - Replying in a thread: lead with the decision; the other person wrote the
   context. Re-explaining it back is the wrong-reader tell at its worst.
-- Templated warm closers are email's filler tell: "I look forward to hearing
-  from you", "let me know if you have any questions", "don't hesitate to
-  reach out". Prefer a plain sign-off or one concrete next step. Warmth is
-  a register, not a default: keep it only when the relationship and the
-  sample carry it, and never stack it at the close.
+- Stacked templated warm closers are email's filler tell: "I look forward to
+  hearing from you", "let me know if you have any questions", "don't
+  hesitate to reach out", piled on at the close. A bare "let me know" or a
+  plain sign-off is fine in correspondence; a lone courtesy is not the
+  tell. Warmth is a register, not a default: keep it only when the
+  relationship and the sample carry it, and never stack it at the close.
+- Keep the sender's names and paragraphing: a shop, company, or event name
+  stays where the body puts it (subject and signature do not excuse dropping
+  it), and short paragraphs stay separate. When a message carries discrete
+  fields (reference, date, amount), unpack them in the source's order: a
+  narrative splits into two or three sentences (what changed, then why; the
+  reference stays with its first mention), a record becomes one field per
+  line; never reorder facts into a later paragraph or leave a parenthetical
+  chain. Match formality to the relationship: no clipped slang against a
+  formal signature, and no cover-letter boilerplate ("I would be honored",
+  "my background fits your mission") in a cold email.
 
 ## Incident postmortems and status reports
 
@@ -78,6 +91,9 @@ adjust; hybrids are normal (a project update is half email, half release notes).
   digression, a moment of changed mind. First person is natural here.
 - Opinion stated as opinion. "I think this is mostly good, but the error
   messages bother me": specific unease is deeply human.
+- Keep the writer's voice audible: when the draft carries first-person
+  opinion, a wry line, or a plain aside, keep it. Never sand a blog post
+  down to neutral corporate prose; a dry piece still has a person in it.
 - One changed-register moment per ~500 words (a casual word in a serious
   paragraph, a short blunt sentence after a long one).
 - End on a concrete detail, plan, or unresolved question, never an aphorism.
@@ -147,6 +163,11 @@ is a competent human researcher's voice, not a blogger's.
   "In recent years" openings, "Furthermore" chains. Keep "we", passive
   voice in methods where it is the field's convention, and terminology
   of art.
+- Prefer the field's ordinary active phrasing for results and structure in
+  abstracts: "we examined", "we discuss" over "This study examines" and
+  "Implications are discussed" where the venue allows. Avoid semicolon
+  chains between full clauses and stiff connectives ("comprises", "are
+  among the study's limitations").
 - Structural moves are safest: kill the "In this paper, we... The rest
   of this paper is organized as follows" boilerplate pair; merge the
   contribution list into prose where the venue allows; vary paragraph

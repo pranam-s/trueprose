@@ -1,0 +1,418 @@
+{
+  "schema": "fact-audit-results/1",
+  "runner": "tests/fact-audit/run_fact_audit.py",
+  "runner_command": [
+    "tests/fact-audit/run_fact_audit.py",
+    "--manifest",
+    "tests/fact-audit/corpus/manifest.tsv",
+    "--strip-source-title",
+    "--strip-note-prefix",
+    "Unsupported claims removed",
+    "--out-dir",
+    "tests/fact-audit/corpus"
+  ],
+  "tool": {
+    "repo": "https://github.com/zwang-devv/humanizer-fact-audit",
+    "paper": "https://arxiv.org/html/2611.00359",
+    "commit": "b92fc42c49f82c8db9df1a72f31e515c74905f42",
+    "file": "repos/hfa-fact-audit/factalign.py",
+    "sha256": "9ebcacc5449ce4304186669c738f3f287a0a12d3a89f66865850400ffbb05bc1",
+    "version": "v1"
+  },
+  "environment": {
+    "python": "Python 3.12.10",
+    "python_executable": "tests/fact-audit/venv/Scripts/python.exe"
+  },
+  "factalign_command": [
+    "tests/fact-audit/venv/Scripts/python.exe",
+    "repos/hfa-fact-audit/factalign.py",
+    "--in",
+    "tests/fact-audit/corpus/pairs.jsonl",
+    "--out",
+    "tests/fact-audit/corpus/units.jsonl"
+  ],
+  "factalign_exit": 0,
+  "tool_errors": "",
+  "preprocessing": {
+    "rewrite_html_comments": "stripped",
+    "rewrite_note_prefix": "Unsupported claims removed",
+    "source_title": "stripped"
+  },
+  "inputs": [
+    {
+      "id": "c4-draft-1",
+      "source_file": "tests/corpus/draft-1-readme.md",
+      "rewrite_file": "tests/rewrites/c4/c4-draft-1.md",
+      "source_sha256": "62eb078539dc53965de8fd1d14ab177b019bf063e9330a17a2ff2fcde722803b",
+      "rewrite_sha256": "d4a80532861d30293cb52d2568afcd5826336e41e3cb48dd5e421635bdf8c97a",
+      "source_fed_sha256": "789d32ea217f7798d3209d2b2a9e3c1b8a0d3c7d6a85ecc5c1c9e37494a862d1",
+      "rewrite_fed_sha256": "f34a38556d3356c638048a0a94a2e956c3ea11ca9013267e26690377776b68bd",
+      "source_words": 153,
+      "rewrite_words": 45,
+      "source_strip": {
+        "title_dropped": "# Draft 1 — README intro (AI-drafted, to be humanized)",
+        "chars_removed": 56
+      },
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 1,
+        "chars_removed": 283
+      }
+    },
+    {
+      "id": "c4-draft-2",
+      "source_file": "tests/corpus/draft-2-email.md",
+      "rewrite_file": "tests/rewrites/c4/c4-draft-2.md",
+      "source_sha256": "fcfc15729aec9642484949db6b3ceb9af9d0706f97539e45b6a88f64d5adf300",
+      "rewrite_sha256": "0e14b2987568cc718bea80bb775aca99dcb47d34855f4948a0650aafa55ea0b0",
+      "source_fed_sha256": "b2cd7544210724560722eebc97e1bbd3fff4a8d3541ff970d52c245f92db3d41",
+      "rewrite_fed_sha256": "fdce27da6989df524547720856609cb8c06ed34e43b52854e5751330216150be",
+      "source_words": 160,
+      "rewrite_words": 98,
+      "source_strip": {
+        "title_dropped": "# Draft 2 — Cold email (AI-drafted, to be humanized)",
+        "chars_removed": 54
+      },
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 1,
+        "chars_removed": 406
+      }
+    },
+    {
+      "id": "c4-draft-3",
+      "source_file": "tests/corpus/draft-3-release-notes.md",
+      "rewrite_file": "tests/rewrites/c4/c4-draft-3.md",
+      "source_sha256": "d131cd80b1c7cfe6b250d551c3f0625ba6ef44604cf2fa87939b3866ecbb7edf",
+      "rewrite_sha256": "4a4d8e4a6edc6f17245cff6f1926bcbc756659797819723034a0795915d04fd0",
+      "source_fed_sha256": "b05771e1178e932fd12b438797fd0a33ba9b5430d41f4677e1adfb19fff3ca83",
+      "rewrite_fed_sha256": "fdd6395867bb15f7476db946677ce450e6336d51ede108361ce5115e896bec85",
+      "source_words": 179,
+      "rewrite_words": 58,
+      "source_strip": {
+        "title_dropped": "# Draft 3 — Release notes (AI-drafted, to be humanized)",
+        "chars_removed": 57
+      },
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 1,
+        "chars_removed": 376
+      }
+    },
+    {
+      "id": "c4-draft-4",
+      "source_file": "tests/corpus/draft-4-blog.md",
+      "rewrite_file": "tests/rewrites/c4/c4-draft-4.md",
+      "source_sha256": "ed6c61e78fde5ad767d47cdaf59f4548c207890dd94fe85e8466f39d5e68a65a",
+      "rewrite_sha256": "da4e0825dfe3eb9dae010a7514de3f8e41b82d7e309fa7903728777f9597cdf9",
+      "source_fed_sha256": "1aca57480ca39c1d2719caf4ac245d3c05c174b4281e4705dca5e39a54b09d3d",
+      "rewrite_fed_sha256": "79d860183c1af10d6c822bbff82b90776b32e8ad64d21eb728bfdae2cda47bc2",
+      "source_words": 179,
+      "rewrite_words": 99,
+      "source_strip": {
+        "title_dropped": "# Draft 4 — Blog post intro (AI-drafted, to be humanized)",
+        "chars_removed": 59
+      },
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 1,
+        "chars_removed": 312
+      }
+    },
+    {
+      "id": "c4-draft-5",
+      "source_file": "tests/corpus/draft-5-docs.md",
+      "rewrite_file": "tests/rewrites/c4/c4-draft-5.md",
+      "source_sha256": "61cfde0752153ffbe207e367a6e190e0fab8365bd142b9b4bc23d20cd8902d66",
+      "rewrite_sha256": "5ac9136de6d590c95a9df4e7c4419f7105fbbe23ffd9b1e936df90e7fbdbec00",
+      "source_fed_sha256": "55c0c5bde25d9642f7689c6ed7627c2f1c1c7265769c72165d331d77214a8466",
+      "rewrite_fed_sha256": "7807362c9460027b6c0a7a5c79e59da71eeacea3431daa3cf09aaf8138f44862",
+      "source_words": 218,
+      "rewrite_words": 126,
+      "source_strip": {
+        "title_dropped": "# Draft 5 — Docs page: Rate limits (AI-drafted, to be humanized)",
+        "chars_removed": 66
+      },
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 1,
+        "chars_removed": 383
+      }
+    },
+    {
+      "id": "c4-draft-6",
+      "source_file": "tests/corpus/draft-6-update.md",
+      "rewrite_file": "tests/rewrites/c4/c4-draft-6.md",
+      "source_sha256": "b11b8515d005edf1ef91896ac52ba00fa35aa319ef24bcf403a9de9c7c1f4ba0",
+      "rewrite_sha256": "88aa30ecc4aa73ce623f6ee416bb118ad2c8f4c54a8bdf71f377830de53d91a0",
+      "source_fed_sha256": "05a33182f18251e6d7d1c71697144b71e37cf2e5e51b24b64193f4031b8be5df",
+      "rewrite_fed_sha256": "0cb24d7c26d0a1e795c6d678381a00e36e26cd230d4c8a5457874c903de6a17f",
+      "source_words": 186,
+      "rewrite_words": 105,
+      "source_strip": {
+        "title_dropped": "# Draft 6 — Project update, Slack-style (AI-drafted, to be humanized)",
+        "chars_removed": 71
+      },
+      "rewrite_strip": {
+        "html_comments_removed": 0,
+        "note_paragraph_removed": 1,
+        "chars_removed": 371
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "c4-draft-1",
+      "units": 3,
+      "kept": 3,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        },
+        "ent": {
+          "units": 2,
+          "kept": 2,
+          "altered": 0
+        },
+        "quote": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        },
+        "date": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    },
+    {
+      "id": "c4-draft-2",
+      "units": 8,
+      "kept": 8,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 3,
+          "kept": 3,
+          "altered": 0
+        },
+        "ent": {
+          "units": 5,
+          "kept": 5,
+          "altered": 0
+        },
+        "quote": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 3,
+          "kept": 3,
+          "altered": 0
+        },
+        "date": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    },
+    {
+      "id": "c4-draft-3",
+      "units": 3,
+      "kept": 3,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 2,
+          "kept": 2,
+          "altered": 0
+        },
+        "ent": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        },
+        "quote": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 2,
+          "kept": 2,
+          "altered": 0
+        },
+        "date": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    },
+    {
+      "id": "c4-draft-4",
+      "units": 0,
+      "kept": 0,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        },
+        "ent": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        },
+        "quote": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        },
+        "date": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    },
+    {
+      "id": "c4-draft-5",
+      "units": 5,
+      "kept": 5,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 4,
+          "kept": 4,
+          "altered": 0
+        },
+        "ent": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        },
+        "quote": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 4,
+          "kept": 4,
+          "altered": 0
+        },
+        "date": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    },
+    {
+      "id": "c4-draft-6",
+      "units": 4,
+      "kept": 4,
+      "altered": 0,
+      "groups": {
+        "num": {
+          "units": 3,
+          "kept": 3,
+          "altered": 0
+        },
+        "ent": {
+          "units": 1,
+          "kept": 1,
+          "altered": 0
+        },
+        "quote": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "num_detail": {
+        "number": {
+          "units": 3,
+          "kept": 3,
+          "altered": 0
+        },
+        "date": {
+          "units": 0,
+          "kept": 0,
+          "altered": 0
+        }
+      },
+      "altered_units": []
+    }
+  ],
+  "overall": {
+    "pairs": 6,
+    "pairs_with_units": 5,
+    "pairs_with_altered_unit": 0,
+    "units": 23,
+    "kept": 23,
+    "altered": 0,
+    "groups": {
+      "num": {
+        "units": 13,
+        "kept": 13,
+        "altered": 0
+      },
+      "ent": {
+        "units": 10,
+        "kept": 10,
+        "altered": 0
+      },
+      "quote": {
+        "units": 0,
+        "kept": 0,
+        "altered": 0
+      }
+    },
+    "num_detail": {
+      "number": {
+        "units": 13,
+        "kept": 13,
+        "altered": 0
+      },
+      "date": {
+        "units": 0,
+        "kept": 0,
+        "altered": 0
+      }
+    }
+  }
+}
